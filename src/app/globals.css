@@ -46,6 +46,7 @@
 /* Light Theme - Professional Dashboard Style */
 :root {
   --radius: 0.5rem;
+  --surface-opacity: 0.65;
   
   /* Base colors - Light theme with depth */
   --background: oklch(0.97 0.002 240); /* Very light gray-blue */

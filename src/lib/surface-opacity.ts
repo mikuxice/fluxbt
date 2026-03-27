@@ -13,3 +13,15 @@ export function clampSurfaceOpacity(value: number) {
 export function shouldUseSurfaceOpacity(backgroundImage: string | null) {
   return Boolean(backgroundImage);
 }
+
+export function parseStoredSurfaceOpacity(value: string | null) {
+  if (!value) {
+    return DEFAULT_SURFACE_OPACITY;
+  }
+
+  return clampSurfaceOpacity(Number.parseInt(value, 10));
+}
+
+export function toSurfaceOpacityCssValue(opacity: number) {
+  return String(clampSurfaceOpacity(opacity) / 100);
+}

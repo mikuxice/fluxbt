@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_SURFACE_OPACITY,
   clampSurfaceOpacity,
+  parseStoredSurfaceOpacity,
   shouldUseSurfaceOpacity,
+  toSurfaceOpacityCssValue,
 } from '@/lib/surface-opacity';
 
 describe('surface opacity helpers', () => {
@@ -16,8 +18,18 @@ describe('surface opacity helpers', () => {
     expect(clampSurfaceOpacity(Number.NaN)).toBe(DEFAULT_SURFACE_OPACITY);
   });
 
+  it('normalizes persisted storage values', () => {
+    expect(parseStoredSurfaceOpacity('80')).toBe(80);
+    expect(parseStoredSurfaceOpacity('bad')).toBe(DEFAULT_SURFACE_OPACITY);
+  });
+
   it('only enables custom surface opacity when a background image exists', () => {
     expect(shouldUseSurfaceOpacity('data:image/png;base64,abc')).toBe(true);
     expect(shouldUseSurfaceOpacity(null)).toBe(false);
+  });
+
+  it('converts the stored opacity percent into a css decimal value', () => {
+    expect(toSurfaceOpacityCssValue(80)).toBe('0.8');
+    expect(toSurfaceOpacityCssValue(65)).toBe('0.65');
   });
 });

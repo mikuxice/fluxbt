@@ -5,14 +5,21 @@ import {
   loadPersistedBackgroundImage,
   persistBackgroundImage,
 } from '@/lib/background-storage';
+import {
+  DEFAULT_SURFACE_OPACITY,
+  parseStoredSurfaceOpacity,
+  toSurfaceOpacityCssValue,
+} from '@/lib/surface-opacity';
 
 interface BackgroundContextType {
   backgroundImage: string | null;
   backgroundBlur: number;
   backgroundOpacity: number;
+  surfaceOpacity: number;
   setBackground: (image: string | null) => void;
   setBlur: (blur: number) => void;
   setOpacity: (opacity: number) => void;
+  setSurfaceOpacity: (opacity: number) => void;
   clearBackground: () => void;
 }
 
@@ -20,11 +27,13 @@ const BackgroundContext = React.createContext<BackgroundContextType | undefined>
 
 const BLUR_KEY = 'fluxbt-background-blur';
 const OPACITY_KEY = 'fluxbt-background-opacity';
+const SURFACE_OPACITY_KEY = 'fluxbt-surface-opacity';
 
 export function BackgroundProvider({ children }: { children: React.ReactNode }) {
   const [backgroundImage, setBackgroundImage] = React.useState<string | null>(null);
   const [backgroundBlur, setBackgroundBlur] = React.useState(0);
   const [backgroundOpacity, setBackgroundOpacity] = React.useState(100);
+  const [surfaceOpacity, setSurfaceOpacityState] = React.useState(DEFAULT_SURFACE_OPACITY);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -43,10 +52,12 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
 
     let savedBlur: string | null = null;
     let savedOpacity: string | null = null;
+    let savedSurfaceOpacity: string | null = null;
 
     try {
       savedBlur = localStorage.getItem(BLUR_KEY);
       savedOpacity = localStorage.getItem(OPACITY_KEY);
+      savedSurfaceOpacity = localStorage.getItem(SURFACE_OPACITY_KEY);
     } catch (error) {
       console.error('Failed to read background display settings.', error);
     }
@@ -57,6 +68,7 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
     if (savedOpacity) {
       setBackgroundOpacity(parseInt(savedOpacity, 10));
     }
+    setSurfaceOpacityState(parseStoredSurfaceOpacity(savedSurfaceOpacity));
 
     void loadBackground();
 
@@ -64,6 +76,13 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
       cancelled = true;
     };
   }, []);
+
+  React.useEffect(() => {
+    document.documentElement.style.setProperty(
+      '--surface-opacity',
+      toSurfaceOpacityCssValue(surfaceOpacity),
+    );
+  }, [surfaceOpacity]);
 
   const setBackground = (image: string | null) => {
     setBackgroundImage(image);
@@ -91,6 +110,17 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
     }
   };
 
+  const setSurfaceOpacity = (opacity: number) => {
+    const nextOpacity = parseStoredSurfaceOpacity(String(opacity));
+
+    setSurfaceOpacityState(nextOpacity);
+    try {
+      localStorage.setItem(SURFACE_OPACITY_KEY, String(nextOpacity));
+    } catch (error) {
+      console.error('Failed to persist surface opacity.', error);
+    }
+  };
+
   const clearBackground = () => {
     setBackgroundImage(null);
     void persistBackgroundImage(null).catch((error) => {
@@ -104,9 +134,11 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
         backgroundImage,
         backgroundBlur,
         backgroundOpacity,
+        surfaceOpacity,
         setBackground,
         setBlur,
         setOpacity,
+        setSurfaceOpacity,
         clearBackground,
       }}
     >

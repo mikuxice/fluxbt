@@ -446,6 +446,7 @@ export function MobileSidebar({
   ...props 
 }: SidebarProps) {
   const { backgroundImage } = useBackground();
+  const sidebarSurfaceStyle = getSurfaceBackgroundStyle('sidebar', Boolean(backgroundImage));
   const sidebarBorderClass = backgroundImage ? 'border-white/10' : 'border-sidebar-border';
 
   return (

@@ -72,7 +72,11 @@ export function MobileTopbar({
   return (
     <>
       <header
-        className={cn('h-12 px-3 flex items-center justify-between border-b backdrop-blur-sm', headerBorderClass)}
+        className={cn(
+          'h-12 px-3 flex items-center justify-between border-b backdrop-blur-sm',
+          headerBorderClass,
+          !backgroundImage && 'bg-card/50',
+        )}
         style={topbarSurfaceStyle}
       >
         {/* Left - Menu */}
@@ -115,7 +119,9 @@ export function MobileTopbar({
                 className={cn(
                   'h-8 w-8 rounded-full border p-0 shadow-xs',
                   surfaceBorderClass,
-                  'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40',
+                  backgroundImage
+                    ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40'
+                    : 'bg-background/70 hover:bg-background/70',
                 )}
                 style={chipSurfaceStyle}
               >
@@ -202,6 +208,9 @@ export function Topbar({
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const useSurfaceOpacity = Boolean(backgroundImage);
+  const topbarSurfaceStyle = getSurfaceBackgroundStyle('background', useSurfaceOpacity);
+  const chipSurfaceStyle = getSurfaceBackgroundStyle('background', useSurfaceOpacity);
   const userDisplayName = getSessionUserDisplayName(currentUser ?? {});
   const userInitial = getSessionUserInitial(currentUser ?? {});
   const surfaceBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
@@ -210,7 +219,14 @@ export function Topbar({
 
   return (
     <>
-    <header className={cn('h-14 px-4 flex items-center justify-between border-b bg-card/50 backdrop-blur-sm', headerBorderClass)}>
+    <header
+      className={cn(
+        'h-14 px-4 flex items-center justify-between border-b backdrop-blur-sm',
+        headerBorderClass,
+        !backgroundImage && 'bg-card/50',
+      )}
+      style={topbarSurfaceStyle}
+    >
       {/* Left Section - Title */}
       <div className="flex items-center gap-3">
         <h2 className="text-base font-semibold text-foreground">
@@ -236,7 +252,9 @@ export function Topbar({
               className={cn(
                 'h-8 pl-8 text-sm',
                 surfaceBorderClass,
-                'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl',
+                backgroundImage
+                  ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl'
+                  : 'bg-background',
               )}
               style={chipSurfaceStyle}
             />
@@ -250,7 +268,9 @@ export function Topbar({
                   className={cn(
                     'h-8 w-28 lg:w-32 text-sm hidden sm:flex',
                     surfaceBorderClass,
-                    'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl',
+                    backgroundImage
+                      ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl'
+                      : 'bg-background',
                   )}
                   style={chipSurfaceStyle}
                 >
@@ -271,7 +291,9 @@ export function Topbar({
                   className={cn(
                     'h-8 w-24 lg:w-28 text-sm hidden lg:flex',
                     surfaceBorderClass,
-                    'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl',
+                    backgroundImage
+                      ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl'
+                      : 'bg-background',
                   )}
                   style={chipSurfaceStyle}
                 >
@@ -341,7 +363,9 @@ export function Topbar({
             className={cn(
               'h-9 max-w-[11rem] justify-between rounded-full border px-2.5 shadow-xs',
               chipBorderClass,
-              'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40',
+              backgroundImage
+                ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40'
+                : 'bg-background/70 hover:bg-background/70',
             )}
             style={chipSurfaceStyle}
           >

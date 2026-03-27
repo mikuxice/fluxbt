@@ -58,3 +58,4 @@ server.log
 db/nextauth-secret
 # Skills directory
 /skills/
+.worktrees/

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { formatBytes } from '@/lib/formatters';
 import type { TrackerShare } from '@/lib/types';
 
@@ -27,6 +28,8 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
   const cardBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
   const dividerBorderClass = backgroundImage ? 'border-white/10' : 'border-border';
   const tooltipBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
+  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
+  const tooltipSurfaceStyle = getSurfaceBackgroundStyle('popover', Boolean(backgroundImage));
   const totalUpload = shares.reduce((sum, share) => sum + share.uploadBytes, 0);
 
   const segments = shares.reduce<TrackerSegment[]>((allSegments, share, index) => {
@@ -78,11 +81,10 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
         'relative overflow-hidden rounded-lg border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        backgroundImage
-          ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-          : 'bg-card',
+        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
         'flex flex-col',
       )}
+      style={cardSurfaceStyle}
     >
       {segments.length === 0 ? (
         <div className="flex min-h-[240px] flex-1 items-center justify-center text-sm text-muted-foreground">
@@ -115,14 +117,13 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
               {hoveredSegment && (
                 <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <div
-                    className={cn(
-                      'rounded-md border px-2 py-1 text-center shadow-lg',
-                      tooltipBorderClass,
-                      backgroundImage
-                        ? 'bg-popover/80 backdrop-blur-xl supports-[backdrop-filter]:bg-popover/60'
-                        : 'bg-popover/95 backdrop-blur-sm',
-                    )}
-                  >
+                  className={cn(
+                    'rounded-md border px-2 py-1 text-center shadow-lg',
+                    tooltipBorderClass,
+                    backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-popover/95 backdrop-blur-sm',
+                  )}
+                  style={tooltipSurfaceStyle}
+                >
                     <div className="text-xs font-medium text-foreground">{hoveredSegment.name}</div>
                     <div className="text-[10px] text-muted-foreground">
                       {formatBytes(hoveredSegment.uploadBytes)} ({(hoveredSegment.percentage * 100).toFixed(1)}%)

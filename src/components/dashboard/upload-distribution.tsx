@@ -6,6 +6,7 @@ import worldCountries from '@/data/world-countries.json';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { formatBytes } from '@/lib/formatters';
 import type { CountryUploadShare } from '@/lib/types';
 
@@ -29,6 +30,7 @@ export function UploadDistributionMap({
   const { backgroundImage } = useBackground();
   const cardBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
   const dividerBorderClass = backgroundImage ? 'border-white/10' : 'border-border';
+  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
   const totalUploaded = useMemo(
     () => items.reduce((sum, item) => sum + item.uploadBytes, 0),
     [items],
@@ -61,10 +63,9 @@ export function UploadDistributionMap({
         'relative overflow-hidden rounded-lg border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        backgroundImage
-          ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-          : 'bg-card',
+        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
       )}
+      style={cardSurfaceStyle}
     >
       {items.length === 0 ? (
         <div className="flex min-h-[240px] items-center justify-center text-sm text-muted-foreground">

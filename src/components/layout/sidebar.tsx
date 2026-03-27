@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { formatServerVersion } from '@/lib/formatters';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
@@ -93,6 +94,8 @@ function SidebarContent({
   const [serverDropdownOpen, setServerDropdownOpen] = useState(false);
   const [serverDialogOpen, setServerDialogOpen] = useState(false);
   const [editingServer, setEditingServer] = useState<ServerConfig | null>(null);
+  const sidebarSurfaceStyle = getSurfaceBackgroundStyle('sidebar', Boolean(backgroundImage));
+  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
   const sidebarBorderClass = backgroundImage ? 'border-white/10' : 'border-sidebar-border';
   const panelBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
 
@@ -158,12 +161,11 @@ function SidebarContent({
         className={cn(
           'flex-shrink-0 border-r flex flex-col h-full',
           sidebarBorderClass,
-          backgroundImage
-            ? 'bg-sidebar/70 backdrop-blur-xl supports-[backdrop-filter]:bg-sidebar/55'
-            : 'bg-sidebar',
+          backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-sidebar',
           'transition-all duration-200 ease-in-out',
           isCollapsed ? 'w-16' : 'w-56'
         )}
+        style={sidebarSurfaceStyle}
       >
         {/* Brand Section */}
         <div className={cn(
@@ -206,12 +208,11 @@ function SidebarContent({
               className={cn(
                 'w-full px-3 py-2 rounded-lg border-2 text-left',
                 'transition-colors',
-                backgroundImage
-                  ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-                  : 'bg-card',
+                backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
                 selectedServer.status === 'online' ? 'border-emerald-500/50' : 'border-red-500/50',
                 'hover:border-primary/50'
               )}
+              style={cardSurfaceStyle}
             >
               <div className="flex items-center gap-2 mb-1">
                 <Server className="w-4 h-4 text-muted-foreground" />
@@ -234,11 +235,10 @@ function SidebarContent({
               onClick={handleAddServer}
               className={cn(
                 'w-full px-3 py-3 rounded-lg border-2 text-left text-sm font-medium text-card-foreground',
-                backgroundImage
-                  ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-                  : 'bg-card',
+                backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
                 'border-dashed border-primary/40 hover:border-primary/60 transition-colors',
               )}
+              style={cardSurfaceStyle}
             >
               {t('serverDialog.addServer')}
             </button>
@@ -255,13 +255,12 @@ function SidebarContent({
                 className="overflow-hidden"
               >
                 <div
-                  className={cn(
+                className={cn(
                     'mt-2 border rounded-lg',
                     panelBorderClass,
-                    backgroundImage
-                      ? 'bg-card/75 backdrop-blur-xl supports-[backdrop-filter]:bg-card/60'
-                      : 'bg-card',
+                    backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
                   )}
+                  style={cardSurfaceStyle}
                 >
                   {servers.map((server) => (
                     <div
@@ -456,10 +455,9 @@ export function MobileSidebar({
         className={cn(
           'p-0 w-56',
           sidebarBorderClass,
-          backgroundImage
-            ? 'bg-sidebar/70 backdrop-blur-xl supports-[backdrop-filter]:bg-sidebar/55'
-            : 'bg-sidebar',
+          backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-sidebar',
         )}
+        style={sidebarSurfaceStyle}
       >
         <SheetHeader className="sr-only">
           <SheetTitle>Navigation Menu</SheetTitle>

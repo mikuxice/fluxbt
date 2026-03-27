@@ -26,6 +26,7 @@ import { SettingsMenu } from '@/components/settings/settings-menu';
 import { StatusFilter, type Category, type Tag } from '@/lib/types';
 import { AddTorrentDialog, type AddTorrentSubmission } from '@/components/transfers/add-torrent-dialog';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import {
   getSessionUserDisplayName,
   getSessionUserInitial,
@@ -61,13 +62,19 @@ export function MobileTopbar({
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const useSurfaceOpacity = Boolean(backgroundImage);
+  const topbarSurfaceStyle = getSurfaceBackgroundStyle('background', useSurfaceOpacity);
+  const chipSurfaceStyle = getSurfaceBackgroundStyle('background', useSurfaceOpacity);
   const userInitial = getSessionUserInitial(currentUser ?? {});
   const surfaceBorderClass = backgroundImage ? 'border-white/15' : 'border-border/70';
   const headerBorderClass = backgroundImage ? 'border-white/10' : 'border-border';
 
   return (
     <>
-      <header className={cn('h-12 px-3 flex items-center justify-between border-b bg-card/50 backdrop-blur-sm', headerBorderClass)}>
+      <header
+        className={cn('h-12 px-3 flex items-center justify-between border-b backdrop-blur-sm', headerBorderClass)}
+        style={topbarSurfaceStyle}
+      >
         {/* Left - Menu */}
         <Button
           variant="ghost"
@@ -102,17 +109,16 @@ export function MobileTopbar({
             </Button>
           )}
           <SettingsMenu user={currentUser}>
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(
-                'h-8 w-8 rounded-full border p-0 shadow-xs',
-                surfaceBorderClass,
-                backgroundImage
-                  ? 'bg-background/65 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45 hover:bg-background/70'
-                  : 'bg-background/70 hover:bg-background/70',
-              )}
-            >
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn(
+                  'h-8 w-8 rounded-full border p-0 shadow-xs',
+                  surfaceBorderClass,
+                  'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40',
+                )}
+                style={chipSurfaceStyle}
+              >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-[11px] font-semibold text-primary">
                 {userInitial}
               </span>
@@ -223,17 +229,16 @@ export function Topbar({
           {/* Search - Hidden on tablet */}
           <div className="relative flex-1 max-w-xs hidden md:block">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
+              <Input
               placeholder={t('transfers.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => onSearchChange?.(e.target.value)}
               className={cn(
                 'h-8 pl-8 text-sm',
                 surfaceBorderClass,
-                backgroundImage
-                  ? 'bg-background/65 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45'
-                  : 'bg-background',
+                'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl',
               )}
+              style={chipSurfaceStyle}
             />
           </div>
 
@@ -245,10 +250,9 @@ export function Topbar({
                   className={cn(
                     'h-8 w-28 lg:w-32 text-sm hidden sm:flex',
                     surfaceBorderClass,
-                    backgroundImage
-                      ? 'bg-background/65 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45'
-                      : 'bg-background',
+                    'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl',
                   )}
+                  style={chipSurfaceStyle}
                 >
                   <SelectValue placeholder={t('transfers.category')} />
                 </SelectTrigger>
@@ -267,10 +271,9 @@ export function Topbar({
                   className={cn(
                     'h-8 w-24 lg:w-28 text-sm hidden lg:flex',
                     surfaceBorderClass,
-                    backgroundImage
-                      ? 'bg-background/65 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45'
-                      : 'bg-background',
+                    'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl',
                   )}
+                  style={chipSurfaceStyle}
                 >
                   <SelectValue placeholder={t('transfers.tags')} />
                 </SelectTrigger>
@@ -332,16 +335,15 @@ export function Topbar({
         )}
 
         {/* Settings Menu */}
-        <SettingsMenu user={currentUser}>
+          <SettingsMenu user={currentUser}>
           <Button
             variant="ghost"
             className={cn(
               'h-9 max-w-[11rem] justify-between rounded-full border px-2.5 shadow-xs',
               chipBorderClass,
-              backgroundImage
-                ? 'bg-background/65 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45 hover:bg-background/70'
-                : 'bg-background/70 hover:bg-background/70',
+              'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40',
             )}
+            style={chipSurfaceStyle}
           >
             <span className="flex min-w-0 items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary">

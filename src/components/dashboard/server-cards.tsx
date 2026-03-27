@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { ServerStats } from '@/lib/types';
 import { formatBytes, formatServerVersion, formatSpeed } from '@/lib/formatters';
 import { ArrowDown, ArrowUp, Server } from 'lucide-react';
@@ -29,6 +30,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
   const isOnline = server.status === 'online';
   const cardBorderClass = hasBackground ? 'border-white/15' : 'border-border';
   const dividerBorderClass = hasBackground ? 'border-white/10' : 'border-border';
+  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', hasBackground);
 
   return (
     <div
@@ -37,14 +39,13 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
         'relative overflow-hidden rounded-lg border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        hasBackground
-          ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-          : 'bg-card',
+        hasBackground ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
         'transition-all duration-200',
         isOnline && onClick && 'cursor-pointer hover:border-primary/30',
         !isOnline && 'opacity-75',
         isSelected && 'ring-2 ring-primary border-primary'
       )}
+      style={cardSurfaceStyle}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-2 mb-2 sm:mb-4">

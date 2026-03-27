@@ -15,6 +15,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { getPreferredTracker, getTrackerHostLabel } from '@/lib/trackers';
 import { getCategoryBadgeLabel } from '@/components/transfers/category-badge';
 import {
@@ -74,15 +75,13 @@ function DetailRow({ label, value, icon: Icon, isCompact }: DetailRowProps) {
 export function DetailsPanel({ torrent, onClose, isCompact = false }: DetailsPanelProps) {
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
+  const panelSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
   const panelBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
   const dividerBorderClass = backgroundImage ? 'border-white/10' : 'border-border';
-  const panelSurfaceClass = backgroundImage
-    ? 'bg-card/75 backdrop-blur-xl supports-[backdrop-filter]:bg-card/60'
-    : 'bg-card';
 
   if (!torrent) {
     return (
-      <div className={cn('flex h-full min-h-0 flex-col border rounded-none', panelBorderClass, panelSurfaceClass)}>
+      <div className={cn('flex h-full min-h-0 flex-col border rounded-none', panelBorderClass, backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card')} style={panelSurfaceStyle}>
         <div className="flex-1 flex flex-col items-center justify-center text-center p-4 sm:p-6">
           <div className={cn(
             'rounded-full bg-muted flex items-center justify-center mb-3',
@@ -112,7 +111,7 @@ export function DetailsPanel({ torrent, onClose, isCompact = false }: DetailsPan
   const ContentWrapper = isCompact ? ScrollArea : 'div';
 
   return (
-    <div className={cn('flex h-full min-h-0 flex-col border rounded-none', panelBorderClass, panelSurfaceClass)}>
+    <div className={cn('flex h-full min-h-0 flex-col border rounded-none', panelBorderClass, backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card')} style={panelSurfaceStyle}>
       {/* Header */}
       <div className={cn(
         'flex items-center justify-between border-b',

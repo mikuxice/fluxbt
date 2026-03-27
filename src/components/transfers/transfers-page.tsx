@@ -17,6 +17,7 @@ import {
 } from 'react';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { SessionUserIdentity } from '@/lib/auth/session-user';
 import { hydrateTorrentDetails } from '@/lib/client-data';
@@ -73,6 +74,7 @@ export function TransfersPage({
 }: TransfersPageProps) {
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
+  const pageSurfaceStyle = getSurfaceBackgroundStyle('background', Boolean(backgroundImage));
   const supportsTorrentMetadata = selectedServerType !== 'transmission';
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -285,10 +287,9 @@ export function TransfersPage({
             transition={{ duration: 0.15, ease: 'easeInOut' }}
             className={cn(
               'min-h-0 min-w-0 flex-1 overflow-hidden',
-              backgroundImage
-                ? 'bg-background/65 backdrop-blur-xl supports-[backdrop-filter]:bg-background/45'
-                : 'bg-background',
+              backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-background',
             )}
+            style={pageSurfaceStyle}
           >
             <TransferList
               torrents={filteredTorrents}

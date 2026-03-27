@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_SURFACE_OPACITY,
   clampSurfaceOpacity,
+  getSurfaceBackgroundStyle,
   parseStoredSurfaceOpacity,
   shouldUseSurfaceOpacity,
   toSurfaceOpacityCssValue,
@@ -31,5 +32,12 @@ describe('surface opacity helpers', () => {
   it('converts the stored opacity percent into a css decimal value', () => {
     expect(toSurfaceOpacityCssValue(80)).toBe('0.8');
     expect(toSurfaceOpacityCssValue(65)).toBe('0.65');
+  });
+
+  it('builds a surface background style only when custom backgrounds are enabled', () => {
+    expect(getSurfaceBackgroundStyle('background', false)).toBeUndefined();
+    expect(getSurfaceBackgroundStyle('card', true)).toEqual({
+      backgroundColor: 'color-mix(in oklab, var(--card) calc(var(--surface-opacity) * 100%), transparent)',
+    });
   });
 });

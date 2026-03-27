@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { formatBytes, formatSpeed } from '@/lib/formatters';
 import { DashboardStats } from '@/lib/types';
 import { Server, HardDrive, ArrowDown, ArrowUp } from 'lucide-react';
@@ -41,18 +42,18 @@ function StatCard({
   hasBackground = false,
 }: StatCardProps) {
   const cardBorderClass = hasBackground ? 'border-white/15' : 'border-border';
+  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', hasBackground);
 
   return (
     <div className={cn(
       'relative overflow-hidden rounded-lg border',
       isMobile ? 'p-3' : 'p-4',
       cardBorderClass,
-      hasBackground
-        ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-        : 'bg-card',
+      hasBackground ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
       'transition-all duration-200 hover:border-primary/30',
       'group'
-    )}>
+    )}
+    style={cardSurfaceStyle}>
       <div className="flex items-center gap-2 sm:gap-3">
         <div className={cn(
           'rounded-lg flex-shrink-0',
@@ -165,6 +166,7 @@ export function AllTimeStats({ stats, isMobile = false }: AllTimeStatsProps) {
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
   const cardBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
+  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -172,10 +174,9 @@ export function AllTimeStats({ stats, isMobile = false }: AllTimeStatsProps) {
         'relative overflow-hidden rounded-lg border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        backgroundImage
-          ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-          : 'bg-card',
-      )}>
+        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+      )}
+      style={cardSurfaceStyle}>
         <div className="flex items-center gap-2 sm:gap-3">
           <div className={cn(
             'rounded-lg bg-blue-500/10 flex-shrink-0',
@@ -203,10 +204,9 @@ export function AllTimeStats({ stats, isMobile = false }: AllTimeStatsProps) {
         'relative overflow-hidden rounded-lg border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        backgroundImage
-          ? 'bg-card/70 backdrop-blur-xl supports-[backdrop-filter]:bg-card/55'
-          : 'bg-card',
-      )}>
+        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+      )}
+      style={cardSurfaceStyle}>
         <div className="flex items-center gap-2 sm:gap-3">
           <div className={cn(
             'rounded-lg bg-emerald-500/10 flex-shrink-0',

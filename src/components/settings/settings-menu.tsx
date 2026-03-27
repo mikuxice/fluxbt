@@ -5,6 +5,7 @@ import { signOut } from 'next-auth/react';
 import { useTheme } from 'next-themes';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { getSurfaceBackgroundStyle, MIN_SURFACE_OPACITY, MAX_SURFACE_OPACITY } from '@/lib/surface-opacity';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,7 +19,6 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Check, Sun, Moon, Monitor, Languages, Image as ImageIcon, X, Upload, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { MAX_SURFACE_OPACITY, MIN_SURFACE_OPACITY } from '@/lib/surface-opacity';
 import {
   getSessionUserDisplayName,
   getSessionUserInitial,
@@ -46,6 +46,7 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
   } = useBackground();
   const [mounted, setMounted] = React.useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const surfaceStyle = getSurfaceBackgroundStyle('popover', Boolean(backgroundImage));
   const displayName = getSessionUserDisplayName(user ?? {});
   const userInitial = getSessionUserInitial(user ?? {});
 
@@ -103,11 +104,10 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
           className={cn(
             'w-56 p-2',
             'border-border rounded-lg',
-            backgroundImage
-              ? 'bg-popover/80 backdrop-blur-xl supports-[backdrop-filter]:bg-popover/60 shadow-2xl'
-              : 'bg-popover shadow-lg',
+            backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl shadow-2xl' : 'bg-popover shadow-lg',
             'rounded-lg'
           )}
+          style={surfaceStyle}
         >
           <div className="rounded-md border border-border/70 bg-muted/35 px-3 py-2">
             <div className="flex items-center gap-3">

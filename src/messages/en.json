@@ -149,6 +149,7 @@
     "clearBackground": "Clear Background",
     "blur": "Blur",
     "opacity": "Opacity",
+    "surfaceOpacity": "Surface Opacity",
     "timezone": "Timezone"
   },
   "auth": {

@@ -18,6 +18,7 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Check, Sun, Moon, Monitor, Languages, Image as ImageIcon, X, Upload, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { MAX_SURFACE_OPACITY, MIN_SURFACE_OPACITY } from '@/lib/surface-opacity';
 import {
   getSessionUserDisplayName,
   getSessionUserInitial,
@@ -32,7 +33,17 @@ interface SettingsMenuProps {
 export function SettingsMenu({ children, user }: SettingsMenuProps) {
   const { theme, setTheme } = useTheme();
   const { language, setLanguage, t } = useI18n();
-  const { backgroundImage, backgroundBlur, backgroundOpacity, setBackground, setBlur, setOpacity, clearBackground } = useBackground();
+  const {
+    backgroundImage,
+    backgroundBlur,
+    backgroundOpacity,
+    surfaceOpacity,
+    setBackground,
+    setBlur,
+    setOpacity,
+    setSurfaceOpacity,
+    clearBackground,
+  } = useBackground();
   const [mounted, setMounted] = React.useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const displayName = getSessionUserDisplayName(user ?? {});
@@ -226,6 +237,23 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
                 onValueChange={([value]) => setOpacity(value)}
                 min={10}
                 max={100}
+                step={5}
+                className="w-full"
+              />
+            </div>
+          )}
+
+          {backgroundImage && (
+            <div className="px-2 py-2">
+              <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">
+                <span>{t('settings.surfaceOpacity')}</span>
+                <span>{surfaceOpacity}%</span>
+              </div>
+              <Slider
+                value={[surfaceOpacity]}
+                onValueChange={([value]) => setSurfaceOpacity(value)}
+                min={MIN_SURFACE_OPACITY}
+                max={MAX_SURFACE_OPACITY}
                 step={5}
                 className="w-full"
               />

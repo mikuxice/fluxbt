@@ -149,6 +149,7 @@
     "clearBackground": "清除背景",
     "blur": "模糊度",
     "opacity": "透明度",
+    "surfaceOpacity": "界面透明度",
     "timezone": "时区"
   },
   "auth": {

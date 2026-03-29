@@ -7,6 +7,7 @@ import {
 } from '@/lib/background-storage';
 import {
   DEFAULT_SURFACE_OPACITY,
+  clampSurfaceOpacity,
   parseStoredSurfaceOpacity,
   toSurfaceOpacityCssValue,
 } from '@/lib/surface-opacity';
@@ -111,7 +112,7 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
   };
 
   const setSurfaceOpacity = (opacity: number) => {
-    const nextOpacity = parseStoredSurfaceOpacity(String(opacity));
+    const nextOpacity = clampSurfaceOpacity(opacity);
 
     setSurfaceOpacityState(nextOpacity);
     try {

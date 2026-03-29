@@ -36,6 +36,7 @@ function DropdownMenuTrigger({
 function DropdownMenuContent({
   className,
   sideOffset = 4,
+  style,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
   const { backgroundImage } = useBackground()
@@ -51,7 +52,7 @@ function DropdownMenuContent({
           backgroundImage ? "backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl" : "bg-popover",
           className
         )}
-        style={surfaceStyle}
+        style={{ ...surfaceStyle, ...style }}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>

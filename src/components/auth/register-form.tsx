@@ -21,6 +21,8 @@ function getRegisterErrorMessage(code: string | null, t: (key: string) => string
       return t('auth.usernameRequired');
     case 'PASSWORD_REQUIRED':
       return t('auth.passwordRequired');
+    case 'PASSWORD_TOO_SHORT':
+      return t('auth.passwordTooShort');
     case 'CredentialsSignin':
       return t('auth.invalidCredentials');
     default:

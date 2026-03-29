@@ -176,6 +176,7 @@
     "passwordMismatch": "The passwords do not match.",
     "usernameRequired": "Username is required.",
     "passwordRequired": "Password is required.",
+    "passwordTooShort": "Password must be at least 5 characters.",
     "unexpectedError": "Something went wrong. Please try again.",
     "loginFailed": "Sign in failed",
     "registerFailed": "Registration failed",

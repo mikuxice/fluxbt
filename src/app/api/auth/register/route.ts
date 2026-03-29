@@ -19,7 +19,8 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     if (error instanceof ZodError) {
-      return NextResponse.json({ error: 'INVALID_INPUT' }, { status: 400 });
+      const firstMessage = error.issues[0]?.message ?? 'INVALID_INPUT';
+      return NextResponse.json({ error: firstMessage }, { status: 400 });
     }
 
     if (error instanceof Error) {

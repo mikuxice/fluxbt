@@ -4,6 +4,7 @@ import { getAppSession } from '@/lib/auth/session';
 import { createServerConnection, listServerConnections } from '@/lib/servers/store';
 import { normalizeServerEndpoint } from '@/lib/servers/normalize';
 import { toServerConnectionDto } from '@/lib/servers/types';
+import { createServerSchema } from '@/lib/servers/schema';
 import { verifyServerConnection } from '@/lib/app-state';
 
 function createTemporaryServer(
@@ -53,7 +54,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: 'UNAUTHORIZED' }, { status: 401 });
   }
 
-  const payload = await request.json();
+  const body = await request.json();
+  const parsed = createServerSchema.safeParse(body);
+
+  if (!parsed.success) {
+    return NextResponse.json(
+      { message: 'VALIDATION_ERROR', errors: parsed.error.flatten().fieldErrors },
+      { status: 422 },
+    );
+  }
+
+  const payload = parsed.data;
 
   try {
     await verifyServerConnection(createTemporaryServer(session.user.id, payload));

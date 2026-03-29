@@ -110,7 +110,14 @@ describe('/api/servers route', () => {
       username: 'admin',
       password: 'secret',
     }));
-    expect(createServerConnectionMock).toHaveBeenCalledWith('user-1', payload);
+    expect(createServerConnectionMock).toHaveBeenCalledWith('user-1', expect.objectContaining({
+      name: payload.name,
+      type: payload.type,
+      host: payload.host,
+      port: payload.port,
+      username: payload.username,
+      password: payload.password,
+    }));
     expect(response.status).toBe(201);
     await expect(response.json()).resolves.toEqual({
       id: 'server-2',

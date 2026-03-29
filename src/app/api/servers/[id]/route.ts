@@ -8,6 +8,7 @@ import {
 } from '@/lib/servers/store';
 import { normalizeServerEndpoint } from '@/lib/servers/normalize';
 import { toServerConnectionDto } from '@/lib/servers/types';
+import { updateServerSchema } from '@/lib/servers/schema';
 import { verifyServerConnection } from '@/lib/app-state';
 
 function createTemporaryServer(
@@ -77,7 +78,17 @@ export async function PATCH(
     return NextResponse.json({ message: 'SERVER_NOT_FOUND' }, { status: 404 });
   }
 
-  const payload = await request.json();
+  const body = await request.json();
+  const parsed = updateServerSchema.safeParse(body);
+
+  if (!parsed.success) {
+    return NextResponse.json(
+      { message: 'VALIDATION_ERROR', errors: parsed.error.flatten().fieldErrors },
+      { status: 422 },
+    );
+  }
+
+  const payload = parsed.data;
   const password = typeof payload.password === 'string' && payload.password.trim()
     ? payload.password
     : existing.password;

@@ -60,6 +60,14 @@ export function createQbittorrentAdapter(server: ServerConnection): DownloaderCl
       await client.deleteTorrents(hashes, deleteFiles);
     },
 
+    async setTorrentsCategory(hashes, category) {
+      await client.setTorrentsCategory(hashes, category);
+    },
+
+    async setTorrentsTags(hashes, tags) {
+      await client.addTorrentTags(hashes, tags);
+    },
+
     async addTorrent(input) {
       await client.addTorrent(input);
     },

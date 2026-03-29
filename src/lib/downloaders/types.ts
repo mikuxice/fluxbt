@@ -22,6 +22,8 @@ export interface DownloaderClient {
   pauseTorrents(hashes: string[]): Promise<void>;
   resumeTorrents(hashes: string[]): Promise<void>;
   deleteTorrents(hashes: string[], deleteFiles?: boolean): Promise<void>;
+  setTorrentsCategory(hashes: string[], category: string): Promise<void>;
+  setTorrentsTags(hashes: string[], tags: string[]): Promise<void>;
   addTorrent(input: DownloaderAddTorrentInput): Promise<void>;
   verifyConnection(): Promise<void>;
 }

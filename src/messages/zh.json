@@ -225,6 +225,23 @@
     "gb": "GB",
     "tb": "TB"
   },
+  "batch": {
+    "selected": "已选择 {count} 项",
+    "selectAll": "全选",
+    "deselectAll": "取消全选",
+    "selectAllDownloading": "所有下载中",
+    "selectAllSeeding": "所有做种中",
+    "pause": "暂停",
+    "resume": "恢复",
+    "delete": "删除",
+    "setCategory": "设置分类",
+    "setTags": "设置标签",
+    "confirmDelete": "确认删除 {count} 个种子？",
+    "confirmDeleteDesc": "此操作无法撤销。",
+    "deleteFiles": "同时删除磁盘文件",
+    "cancel": "取消",
+    "confirm": "删除"
+  },
   "countries": {
     "unitedStates": "美国",
     "germany": "德国",

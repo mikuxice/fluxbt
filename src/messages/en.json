@@ -225,6 +225,23 @@
     "gb": "GB",
     "tb": "TB"
   },
+  "batch": {
+    "selected": "{count} selected",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "selectAllDownloading": "All Downloading",
+    "selectAllSeeding": "All Seeding",
+    "pause": "Pause",
+    "resume": "Resume",
+    "delete": "Delete",
+    "setCategory": "Set Category",
+    "setTags": "Set Tags",
+    "confirmDelete": "Delete {count} torrents?",
+    "confirmDeleteDesc": "This action cannot be undone.",
+    "deleteFiles": "Also delete files from disk",
+    "cancel": "Cancel",
+    "confirm": "Delete"
+  },
   "countries": {
     "unitedStates": "United States",
     "germany": "Germany",

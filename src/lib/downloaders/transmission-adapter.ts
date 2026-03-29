@@ -49,6 +49,14 @@ export function createTransmissionAdapter(server: ServerConnection): DownloaderC
       await client.removeTorrents(hashes, deleteFiles);
     },
 
+    async setTorrentsCategory(_hashes, _category) {
+      // Transmission has no category concept; no-op
+    },
+
+    async setTorrentsTags(hashes, tags) {
+      await client.setTorrentLabels(hashes, tags);
+    },
+
     async addTorrent(input) {
       await client.addTorrent(input);
     },

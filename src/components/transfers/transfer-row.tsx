@@ -9,6 +9,7 @@ import { getTrackerHostLabel } from '@/lib/trackers';
 import { getCategoryBadgeLabel } from '@/components/transfers/category-badge';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { ProgressBar } from '@/components/ui/progress-bar';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import {
   Play,
@@ -24,6 +25,8 @@ interface TransferRowProps {
   isSelected: boolean;
   onSelect: (id: string) => void;
   onAction?: (torrent: Torrent, action: 'pause' | 'resume' | 'delete') => void;
+  isChecked?: boolean;
+  onToggleCheck?: (id: string) => void;
 }
 
 // Mobile Card Row
@@ -31,12 +34,19 @@ export const MobileTransferRow = memo(function MobileTransferRow({
   torrent,
   isSelected,
   onSelect,
+  isChecked,
+  onToggleCheck,
 }: TransferRowProps) {
   const { t } = useI18n();
   const categoryBadgeLabel = getCategoryBadgeLabel(torrent.category);
   const handleClick = useCallback(() => {
     onSelect(torrent.id);
   }, [onSelect, torrent.id]);
+
+  const handleCheckboxClick = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    onToggleCheck?.(torrent.id);
+  }, [onToggleCheck, torrent.id]);
 
   return (
     <div
@@ -46,11 +56,17 @@ export const MobileTransferRow = memo(function MobileTransferRow({
         'p-3 rounded-lg border cursor-pointer transition-all duration-150',
         'bg-card border-border',
         'active:scale-[0.98]',
-        isSelected && 'ring-2 ring-primary border-primary'
+        isSelected && 'ring-2 ring-primary border-primary',
+        isChecked && 'bg-primary/5 border-primary/50'
       )}
     >
       {/* Header */}
       <div className="flex items-start gap-2 mb-2">
+        {onToggleCheck && (
+          <div className="flex-shrink-0 pt-0.5" onClick={handleCheckboxClick}>
+            <Checkbox checked={isChecked} />
+          </div>
+        )}
         <div
           className={cn(
             'w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0',
@@ -149,6 +165,8 @@ export const TransferRow = memo(function TransferRow({
   isSelected,
   onSelect,
   onAction,
+  isChecked,
+  onToggleCheck,
 }: TransferRowProps) {
   const { t } = useI18n();
   const categoryBadgeLabel = getCategoryBadgeLabel(torrent.category);
@@ -161,6 +179,11 @@ export const TransferRow = memo(function TransferRow({
     onAction?.(torrent, action);
   };
 
+  const handleCheckboxClick = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    onToggleCheck?.(torrent.id);
+  }, [onToggleCheck, torrent.id]);
+
   return (
     <div
       data-torrent-row
@@ -169,9 +192,17 @@ export const TransferRow = memo(function TransferRow({
         'group flex items-center gap-2 px-4 py-3 cursor-pointer',
         'border-b border-border/50 transition-colors duration-150',
         'hover:bg-accent/30',
-        isSelected && 'bg-accent/50'
+        isSelected && 'bg-accent/50',
+        isChecked && 'bg-primary/5'
       )}
     >
+      {/* Checkbox */}
+      {onToggleCheck && (
+        <div className="w-5 shrink-0" onClick={handleCheckboxClick}>
+          <Checkbox checked={isChecked} />
+        </div>
+      )}
+
       {/* Status Indicator - w-1 */}
       <div className="w-1 flex-shrink-0">
         <div

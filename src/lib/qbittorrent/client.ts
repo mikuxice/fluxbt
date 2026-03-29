@@ -368,6 +368,36 @@ export class QbittorrentClient {
     });
   }
 
+  setTorrentsCategory(hashes: string[], category: string) {
+    return this.request<string>('/api/v2/torrents/setCategory', {
+      method: 'POST',
+      body: new URLSearchParams({
+        hashes: encodeHashes(hashes),
+        category,
+      }),
+    });
+  }
+
+  addTorrentTags(hashes: string[], tags: string[]) {
+    return this.request<string>('/api/v2/torrents/addTags', {
+      method: 'POST',
+      body: new URLSearchParams({
+        hashes: encodeHashes(hashes),
+        tags: tags.join(','),
+      }),
+    });
+  }
+
+  removeTorrentTags(hashes: string[], tags: string[]) {
+    return this.request<string>('/api/v2/torrents/removeTags', {
+      method: 'POST',
+      body: new URLSearchParams({
+        hashes: encodeHashes(hashes),
+        tags: tags.join(','),
+      }),
+    });
+  }
+
   addTorrent(input: AddTorrentInput) {
     const formData = new FormData();
 

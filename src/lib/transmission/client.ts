@@ -19,7 +19,8 @@ type RpcMethodName =
   | 'torrentStart'
   | 'torrentStop'
   | 'torrentRemove'
-  | 'torrentAdd';
+  | 'torrentAdd'
+  | 'torrentSet';
 
 const transmissionSessionIds = new Map<SessionKey, string>();
 const transmissionRpcStyles = new Map<SessionKey, TransmissionRpcStyle>();
@@ -52,6 +53,10 @@ const RPC_METHODS: Record<RpcMethodName, Record<TransmissionRpcStyle, string>> =
   torrentAdd: {
     legacy: 'torrent-add',
     jsonrpc2: 'torrent_add',
+  },
+  torrentSet: {
+    legacy: 'torrent-set',
+    jsonrpc2: 'torrent_set',
   },
 };
 
@@ -536,6 +541,10 @@ export class TransmissionClient {
       ids,
       [style === 'jsonrpc2' ? 'delete_local_data' : 'delete-local-data']: deleteLocalData,
     }));
+  }
+
+  async setTorrentLabels(ids: string[], labels: string[]) {
+    await this.request('torrentSet', () => ({ ids, labels }));
   }
 
   async addTorrent(input: DownloaderAddTorrentInput) {

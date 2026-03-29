@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useI18n } from '@/contexts/i18n-context';
 import { Torrent } from '@/lib/types';
 import { TransferRow, MobileTransferRow } from './transfer-row';
@@ -14,6 +15,9 @@ interface TransferListProps {
   onSelect: (id: string) => void;
   isMobile?: boolean;
   onAction?: (torrent: Torrent, action: 'pause' | 'resume' | 'delete') => void;
+  checkedIds?: Set<string>;
+  onToggleCheck?: (id: string) => void;
+  onToggleAllVisible?: () => void;
 }
 
 export type SortField = 'name' | 'progress' | 'downloadSpeed' | 'uploadSpeed' | 'eta' | 'seeds' | 'peers' | 'size' | 'addedAt';
@@ -30,6 +34,9 @@ export function TransferList({
   onSelect,
   isMobile = false,
   onAction,
+  checkedIds,
+  onToggleCheck,
+  onToggleAllVisible,
 }: TransferListProps) {
   const { t } = useI18n();
   const [sortField, setSortField] = useState<SortField>('addedAt');
@@ -318,6 +325,8 @@ export function TransferList({
                       torrent={torrent}
                       isSelected={selectedId === torrent.id}
                       onSelect={onSelect}
+                      isChecked={checkedIds?.has(torrent.id)}
+                      onToggleCheck={onToggleCheck}
                     />
                   </div>
                 ))}
@@ -334,6 +343,19 @@ export function TransferList({
     <div className="flex h-full min-h-0 flex-col">
       {/* Table Header */}
       <div className="hidden sm:flex items-center gap-2 px-4 py-2 border-b border-border bg-muted/30 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+        {/* Header checkbox */}
+        {onToggleAllVisible && (
+          <div className="w-5 shrink-0" onClick={onToggleAllVisible}>
+            <Checkbox
+              checked={
+                sortedTorrents.length > 0
+                && checkedIds != null
+                && sortedTorrents.every((t) => checkedIds.has(t.id))
+              }
+            />
+          </div>
+        )}
+
         {/* Status indicator - w-1 */}
         <div className="w-1 flex-shrink-0" />
         
@@ -439,6 +461,8 @@ export function TransferList({
                     isSelected={selectedId === torrent.id}
                     onSelect={onSelect}
                     onAction={onAction}
+                    isChecked={checkedIds?.has(torrent.id)}
+                    onToggleCheck={onToggleCheck}
                   />
                 </div>
               ))}

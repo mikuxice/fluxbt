@@ -154,6 +154,44 @@ export async function addTorrentToServer(
   return true;
 }
 
+export type BatchAction = 'pause' | 'resume' | 'delete' | 'setCategory' | 'setTags';
+
+export async function batchTorrentAction(
+  userId: string,
+  serverId: string,
+  action: BatchAction,
+  hashes: string[],
+  options?: { deleteFiles?: boolean; category?: string; tags?: string[] },
+) {
+  const server = await getServerConnectionById(userId, serverId);
+
+  if (!server) {
+    return null;
+  }
+
+  const client = getDownloaderClient(server);
+
+  switch (action) {
+    case 'pause':
+      await client.pauseTorrents(hashes);
+      break;
+    case 'resume':
+      await client.resumeTorrents(hashes);
+      break;
+    case 'delete':
+      await client.deleteTorrents(hashes, options?.deleteFiles);
+      break;
+    case 'setCategory':
+      await client.setTorrentsCategory(hashes, options?.category ?? '');
+      break;
+    case 'setTags':
+      await client.setTorrentsTags(hashes, options?.tags ?? []);
+      break;
+  }
+
+  return true;
+}
+
 export async function verifyServerConnection(server: ServerConnection) {
   await getDownloaderClient(server).verifyConnection();
 }

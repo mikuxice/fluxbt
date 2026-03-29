@@ -5,6 +5,7 @@ import { Topbar } from '@/components/layout/topbar';
 import { TransferList } from '@/components/transfers/transfer-list';
 import { DetailsPanel } from '@/components/transfers/details-panel';
 import { MobileDetailsSheet } from '@/components/transfers/mobile-details-sheet';
+import { BatchToolbar, type BatchAction } from '@/components/transfers/batch-toolbar';
 import type { AddTorrentSubmission } from '@/components/transfers/add-torrent-dialog';
 import { StatusFilter, type Category, type Tag, type Torrent } from '@/lib/types';
 import {
@@ -83,6 +84,7 @@ export function TransfersPage({
   const [selectedTorrentDetails, setSelectedTorrentDetails] = useState<Torrent | null>(null);
   const [detailsSheetOpen, setDetailsSheetOpen] = useState(false);
   const selectedTorrentIdRef = useRef<string | null>(null);
+  const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     selectedTorrentIdRef.current = selectedTorrentId;
@@ -93,6 +95,7 @@ export function TransfersPage({
       setSelectedTorrentId(null);
       setSelectedTorrentDetails(null);
       setDetailsSheetOpen(false);
+      setCheckedIds(new Set());
     });
   }, [selectedServerId]);
 
@@ -237,6 +240,67 @@ export function TransfersPage({
     await onRefresh(selectedServerId);
   };
 
+  const toggleCheck = useCallback((id: string) => {
+    setCheckedIds((prev) => {
+      const next = new Set(prev);
+
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+
+      return next;
+    });
+  }, []);
+
+  const selectAll = useCallback(() => {
+    setCheckedIds(new Set(filteredTorrents.map((t) => t.id)));
+  }, [filteredTorrents]);
+
+  const deselectAll = useCallback(() => {
+    setCheckedIds(new Set());
+  }, []);
+
+  const selectByStatus = useCallback((status: 'downloading' | 'seeding') => {
+    setCheckedIds(new Set(
+      filteredTorrents.filter((t) => t.status === status).map((t) => t.id),
+    ));
+  }, [filteredTorrents]);
+
+  const toggleAllVisible = useCallback(() => {
+    const allVisible = filteredTorrents.every((t) => checkedIds.has(t.id));
+
+    if (allVisible) {
+      setCheckedIds(new Set());
+    } else {
+      setCheckedIds(new Set(filteredTorrents.map((t) => t.id)));
+    }
+  }, [filteredTorrents, checkedIds]);
+
+  const handleBatchAction = useCallback(async (
+    action: BatchAction,
+    options?: { deleteFiles?: boolean; category?: string; tags?: string[] },
+  ) => {
+    if (!selectedServerId || checkedIds.size === 0) {
+      return;
+    }
+
+    const response = await fetch(`/api/servers/${selectedServerId}/torrents/batch`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, hashes: [...checkedIds], ...options }),
+    });
+
+    if (!response.ok) {
+      console.error('Batch action failed.');
+      return;
+    }
+
+    setCheckedIds(new Set());
+    await onRefresh(selectedServerId);
+  }, [selectedServerId, checkedIds, onRefresh]);
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {!isMobile && (
@@ -263,6 +327,22 @@ export function TransfersPage({
           onAddTorrent={handleAddTorrent}
         />
       )}
+
+      <AnimatePresence>
+        {checkedIds.size > 0 && (
+          <BatchToolbar
+            selectedCount={checkedIds.size}
+            onAction={handleBatchAction}
+            onSelectAll={selectAll}
+            onDeselectAll={deselectAll}
+            onSelectByStatus={selectByStatus}
+            categories={categories}
+            tags={tags}
+            isMobile={isMobile}
+            showCategoryAction={supportsTorrentMetadata}
+          />
+        )}
+      </AnimatePresence>
 
       <div
         className="flex min-h-0 flex-1 overflow-hidden"
@@ -297,6 +377,9 @@ export function TransfersPage({
               onSelect={handleSelect}
               isMobile={isMobile}
               onAction={handleTorrentAction}
+              checkedIds={checkedIds}
+              onToggleCheck={toggleCheck}
+              onToggleAllVisible={toggleAllVisible}
             />
           </motion.div>
         </AnimatePresence>

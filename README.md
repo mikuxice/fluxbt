@@ -30,9 +30,9 @@ FluxBT is a modern BitTorrent transfer manager web application built with Next.j
 | Language | TypeScript |
 | Styling | Tailwind CSS 4 |
 | UI Components | shadcn/ui, Radix UI |
-| State Management | Zustand |
+| State Management | React Context |
 | Animations | Framer Motion |
-| Charts | Recharts |
+| Charts | Custom SVG |
 | Icons | Lucide React |
 | Database | Prisma ORM |
 | Package Manager | npm |
@@ -207,9 +207,9 @@ FluxBT 是一个基于 Next.js 16 构建的现代化 BitTorrent 传输管理 Web
 | 语言 | TypeScript |
 | 样式 | Tailwind CSS 4 |
 | UI 组件 | shadcn/ui, Radix UI |
-| 状态管理 | Zustand |
+| 状态管理 | React Context |
 | 动画 | Framer Motion |
-| 图表 | Recharts |
+| 图表 | Custom SVG |
 | 图标 | Lucide React |
 | 数据库 | Prisma ORM |
 | 包管理器 | npm |

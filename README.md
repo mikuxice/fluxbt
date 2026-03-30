@@ -4,9 +4,9 @@
 
 <h1 align="center">FluxBT</h1>
 
-FluxBT 是一个基于 Next.js 16 构建的现代化 BitTorrent 传输管理 Web 应用。它提供了简洁、响应式的界面，用于监控和管理多个服务器上的种子传输。项目集成了用户认证、实时统计、传输管理和多服务器支持，原生适配 qBittorrent 和 Transmission。
+FluxBT 是一个基于 Next.js 16 构建的现代化 BitTorrent 传输管理 Web 应用。它提供了简洁、响应式的界面，用于监控和管理多个服务器上的种子传输。项目集成了用户认证、实时统计、传输管理和多服务器支持，原生适配 qBittorrent 和 Transmission。灵感来自 [TorrentRemote](https://github.com/smhjw/qbitremote)，如果你需要 Android 原生客户端，推荐去看看。
 
-FluxBT is a modern BitTorrent transfer manager web application built with Next.js 16. It provides a clean, responsive interface for monitoring and managing torrent transfers across multiple servers. The application features user authentication, real-time statistics, transfer management, and multi-server support with native qBittorrent and Transmission integration.
+FluxBT is a modern BitTorrent transfer manager web application built with Next.js 16. It provides a clean, responsive interface for monitoring and managing torrent transfers across multiple servers. The application features user authentication, real-time statistics, transfer management, and multi-server support with native qBittorrent and Transmission integration. Inspired by [TorrentRemote](https://github.com/smhjw/qbitremote) — check it out if you prefer a native Android client.
 
 [中文](#中文) | [English](#english)
 

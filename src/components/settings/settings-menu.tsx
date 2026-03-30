@@ -5,6 +5,7 @@ import { signOut } from 'next-auth/react';
 import { useTheme } from 'next-themes';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { usePreferences } from '@/contexts/preferences-context';
 import { getSurfaceBackgroundStyle, MIN_SURFACE_OPACITY, MAX_SURFACE_OPACITY } from '@/lib/surface-opacity';
 import {
   DropdownMenu,
@@ -17,7 +18,7 @@ import {
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
 import { Slider } from '@/components/ui/slider';
-import { Check, Sun, Moon, Monitor, Languages, Image as ImageIcon, X, Upload, LogOut } from 'lucide-react';
+import { Check, Sun, Moon, Monitor, Languages, Image as ImageIcon, X, Upload, LogOut, Shield, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   getSessionUserDisplayName,
@@ -44,6 +45,7 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
     setSurfaceOpacity,
     clearBackground,
   } = useBackground();
+  const { hideServerAddress, setHideServerAddress } = usePreferences();
   const [mounted, setMounted] = React.useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const surfaceStyle = getSurfaceBackgroundStyle('popover', Boolean(backgroundImage));
@@ -258,6 +260,31 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
               />
             </div>
           )}
+
+          <DropdownMenuSeparator className="my-2" />
+
+          {/* Privacy Section */}
+          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
+            <Shield className="w-3 h-3" />
+            {t('settings.privacy')}
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator className="my-1" />
+          <DropdownMenuItem
+            onClick={() => setHideServerAddress(!hideServerAddress)}
+            className={cn(
+              'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
+              'focus:bg-accent focus:text-accent-foreground',
+              hideServerAddress && 'bg-accent/50'
+            )}
+          >
+            {hideServerAddress ? (
+              <EyeOff className="w-4 h-4 text-muted-foreground" />
+            ) : (
+              <Eye className="w-4 h-4 text-muted-foreground" />
+            )}
+            <span className="flex-1">{t('settings.hideServerAddress')}</span>
+            {hideServerAddress && <Check className="w-4 h-4 text-primary" />}
+          </DropdownMenuItem>
 
           <DropdownMenuSeparator className="my-2" />
 

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { I18nProvider } from "@/contexts/i18n-context";
 import { BackgroundProvider } from "@/contexts/background-context";
+import { PreferencesProvider } from "@/contexts/preferences-context";
 import { BackgroundImage } from "@/components/background/background-image";
 
 const geistSans = Geist({
@@ -46,6 +47,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <I18nProvider>
+            <PreferencesProvider>
             <BackgroundProvider>
               <BackgroundImage />
               <div className="relative z-10">
@@ -53,6 +55,7 @@ export default function RootLayout({
                 <Toaster />
               </div>
             </BackgroundProvider>
+            </PreferencesProvider>
           </I18nProvider>
         </ThemeProvider>
       </body>

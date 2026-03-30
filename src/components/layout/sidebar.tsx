@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { usePreferences } from '@/contexts/preferences-context';
 import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { formatServerVersion } from '@/lib/formatters';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -91,6 +92,7 @@ function SidebarContent({
 }) {
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
+  const { hideServerAddress } = usePreferences();
   const [serverDropdownOpen, setServerDropdownOpen] = useState(false);
   const [serverDialogOpen, setServerDialogOpen] = useState(false);
   const [editingServer, setEditingServer] = useState<ServerConfig | null>(null);
@@ -231,7 +233,10 @@ function SidebarContent({
                 )} />
               </div>
               <div className="flex items-center gap-2 pl-4">
-                <span className="text-[11px] text-muted-foreground font-mono truncate">
+                <span className={cn(
+                  'text-[11px] text-muted-foreground font-mono truncate',
+                  hideServerAddress && 'blur-[3px] hover:blur-none transition-[filter] duration-200 select-none hover:select-auto'
+                )}>
                   {selectedServer.host}:{selectedServer.port}
                 </span>
               </div>

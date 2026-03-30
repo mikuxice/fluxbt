@@ -150,7 +150,9 @@
     "blur": "Blur",
     "opacity": "Opacity",
     "surfaceOpacity": "Surface Opacity",
-    "timezone": "Timezone"
+    "timezone": "Timezone",
+    "privacy": "Privacy",
+    "hideServerAddress": "Hide Server Address"
   },
   "auth": {
     "loginTitle": "FluxBT",

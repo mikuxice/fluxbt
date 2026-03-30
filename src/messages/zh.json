@@ -150,7 +150,9 @@
     "blur": "模糊度",
     "opacity": "透明度",
     "surfaceOpacity": "界面透明度",
-    "timezone": "时区"
+    "timezone": "时区",
+    "privacy": "隐私",
+    "hideServerAddress": "隐藏服务器地址"
   },
   "auth": {
     "loginTitle": "FluxBT",

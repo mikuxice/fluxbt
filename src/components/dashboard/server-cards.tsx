@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { useBackground } from '@/contexts/background-context';
+import { usePreferences } from '@/contexts/preferences-context';
 import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { ServerStats } from '@/lib/types';
 import { formatBytes, formatServerVersion, formatSpeed } from '@/lib/formatters';
@@ -27,6 +28,7 @@ interface ServerCardProps {
 
 function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = false }: ServerCardProps) {
   const { t } = useI18n();
+  const { hideServerAddress } = usePreferences();
   const isOnline = server.status === 'online';
   const cardBorderClass = hasBackground ? 'border-white/15' : 'border-border';
   const dividerBorderClass = hasBackground ? 'border-white/10' : 'border-border';
@@ -75,7 +77,8 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
             </h3>
             <p className={cn(
               'text-muted-foreground/70 font-mono truncate',
-              isMobile ? 'text-[10px]' : 'text-[11px]'
+              isMobile ? 'text-[10px]' : 'text-[11px]',
+              hideServerAddress && 'blur-[3px] hover:blur-none transition-[filter] duration-200 select-none hover:select-auto'
             )}>
               {server.host}:{server.port}
             </p>

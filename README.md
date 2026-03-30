@@ -175,6 +175,7 @@ fluxbt/
 | `npm run db:generate` | 生成 Prisma Client |
 | `npm run db:migrate` | 运行 Prisma 迁移 |
 | `npm run db:reset` | 重置数据库 |
+| `npm run docker:publish` | 构建并推送 Docker 镜像 |
 
 <a name="docker-部署详情"></a>
 
@@ -378,6 +379,7 @@ fluxbt/
 | `npm run db:generate` | Generate Prisma Client |
 | `npm run db:migrate` | Run Prisma migrations |
 | `npm run db:reset` | Reset the database |
+| `npm run docker:publish` | Build and push the Docker image |
 
 <a name="docker-deployment-details"></a>
 

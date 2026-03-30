@@ -19,8 +19,8 @@ export function StatusBadge({ status, className, size = 'default' }: StatusBadge
     <Badge
       variant="outline"
       className={cn(
-        'font-medium border',
-        size === 'default' ? 'text-xs px-2 py-0.5' : 'text-[10px] px-1.5 py-0',
+        'font-semibold border rounded-md',
+        size === 'default' ? 'text-[11px] px-2 py-0.5' : 'text-[10px] px-1.5 py-0',
         getStatusBgColor(status),
         className
       )}

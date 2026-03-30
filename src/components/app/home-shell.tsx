@@ -292,21 +292,21 @@ export function HomeShell({ currentUser }: HomeShellProps) {
           backgroundImage ? 'bg-transparent' : 'bg-background',
         )}
       >
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 overflow-hidden rounded-xl">
+        <div className="flex flex-col items-center gap-5">
+          <div className="h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-1 ring-primary/15">
             <Image
               src="/logo.svg"
               alt="FluxBT logo"
-              width={48}
-              height={48}
+              width={56}
+              height={56}
               priority
-              className="h-12 w-12 animate-pulse"
+              className="h-14 w-14 animate-pulse"
             />
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="h-2 w-2 animate-bounce rounded-full bg-primary" style={{ animationDelay: '0ms' }} />
-            <div className="h-2 w-2 animate-bounce rounded-full bg-primary" style={{ animationDelay: '150ms' }} />
-            <div className="h-2 w-2 animate-bounce rounded-full bg-primary" style={{ animationDelay: '300ms' }} />
+            <div className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary/70" style={{ animationDelay: '0ms' }} />
+            <div className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary/70" style={{ animationDelay: '150ms' }} />
+            <div className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary/70" style={{ animationDelay: '300ms' }} />
           </div>
         </div>
       </div>

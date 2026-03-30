@@ -68,7 +68,7 @@ export function DashboardPage({
           {/* Today Upload Visuals - Selected server */}
           <div>
             <h2 className={cn(
-              'font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2',
+              'font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2 section-heading',
               isMobile ? 'text-xs' : 'text-sm'
             )}>
               {t('dashboard.todayUploadOverview')}

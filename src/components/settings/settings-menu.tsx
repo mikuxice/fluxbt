@@ -103,22 +103,21 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
           onCloseAutoFocus={(event) => event.preventDefault()}
           className={cn(
             'w-56 p-2',
-            'border-border rounded-lg',
-            backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl shadow-2xl' : 'bg-popover shadow-lg',
-            'rounded-lg'
+            'border-border rounded-xl',
+            backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl shadow-2xl' : 'bg-popover shadow-lg',
           )}
           style={surfaceStyle}
         >
-          <div className="rounded-md border border-border/70 bg-muted/35 px-3 py-2">
+          <div className="rounded-lg border border-border/50 bg-muted/30 px-3 py-2.5">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-primary/10 text-sm font-bold text-primary ring-1 ring-primary/10">
                 {userInitial}
               </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-foreground">
                   {displayName}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground/60">
                   {t('auth.username')}
                 </p>
               </div>
@@ -128,8 +127,8 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
           <DropdownMenuSeparator className="my-2" />
 
           {/* Theme Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider px-2 pt-1 pb-2">
-            <Sun className="w-3.5 h-3.5" />
+          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
+            <Sun className="w-3 h-3" />
             {t('settings.theme')}
           </DropdownMenuLabel>
           <DropdownMenuSeparator className="my-1" />
@@ -175,8 +174,8 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
           <DropdownMenuSeparator className="my-2" />
 
           {/* Background Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider px-2 pt-1 pb-2">
-            <ImageIcon className="w-3.5 h-3.5" />
+          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
+            <ImageIcon className="w-3 h-3" />
             {t('settings.background')}
           </DropdownMenuLabel>
           <DropdownMenuSeparator className="my-1" />
@@ -263,8 +262,8 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
           <DropdownMenuSeparator className="my-2" />
 
           {/* Language Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider px-2 pt-1 pb-2">
-            <Languages className="w-3.5 h-3.5" />
+          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
+            <Languages className="w-3 h-3" />
             {t('settings.language')}
           </DropdownMenuLabel>
           <DropdownMenuSeparator className="my-1" />

@@ -90,16 +90,16 @@ export function MobileTopbar({
         </Button>
 
         {/* Center - Speed Stats */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/10 text-blue-500">
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-blue-500/8 text-blue-500 border border-blue-500/10">
             <ArrowDown className="w-3 h-3" />
-            <span className="text-xs font-medium font-mono">
+            <span className="text-[11px] font-semibold font-mono tabular-nums">
               {formatSpeed(downloadSpeed)}
             </span>
           </div>
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500">
+          <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-500/8 text-emerald-500 border border-emerald-500/10">
             <ArrowUp className="w-3 h-3" />
-            <span className="text-xs font-medium font-mono">
+            <span className="text-[11px] font-semibold font-mono tabular-nums">
               {formatSpeed(uploadSpeed)}
             </span>
           </div>
@@ -314,15 +314,15 @@ export function Topbar({
       )}
 
       {/* Right Section - Speed Stats & Actions */}
-      <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+      <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
         {/* Download Speed */}
         {showSpeeds && (
-          <div className="flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-md bg-blue-500/10 text-blue-500">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-500/8 text-blue-500 border border-blue-500/10">
             <ArrowDown className="w-3.5 h-3.5" />
-            <span className="text-xs font-medium font-mono hidden sm:inline">
+            <span className="text-xs font-semibold font-mono hidden sm:inline tabular-nums">
               {formatSpeed(downloadSpeed)}
             </span>
-            <span className="text-xs font-medium font-mono sm:hidden">
+            <span className="text-xs font-semibold font-mono sm:hidden tabular-nums">
               {formatSpeed(downloadSpeed).replace('/s', '')}
             </span>
           </div>
@@ -330,12 +330,12 @@ export function Topbar({
 
         {/* Upload Speed */}
         {showSpeeds && (
-          <div className="flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-500">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/8 text-emerald-500 border border-emerald-500/10">
             <ArrowUp className="w-3.5 h-3.5" />
-            <span className="text-xs font-medium font-mono hidden sm:inline">
+            <span className="text-xs font-semibold font-mono hidden sm:inline tabular-nums">
               {formatSpeed(uploadSpeed)}
             </span>
-            <span className="text-xs font-medium font-mono sm:hidden">
+            <span className="text-xs font-semibold font-mono sm:hidden tabular-nums">
               {formatSpeed(uploadSpeed).replace('/s', '')}
             </span>
           </div>
@@ -343,7 +343,7 @@ export function Topbar({
 
         {/* Add Button */}
         {showAddButton && (
-          <Button size="sm" className="h-8 gap-1.5 hidden sm:inline-flex" onClick={() => setAddDialogOpen(true)}>
+          <Button size="sm" className="h-8 gap-1.5 hidden sm:inline-flex shadow-sm" onClick={() => setAddDialogOpen(true)}>
             <Plus className="w-4 h-4" />
             <span className="text-sm">{t('transfers.add')}</span>
           </Button>
@@ -351,33 +351,33 @@ export function Topbar({
         
         {/* Add Button - Mobile */}
         {showAddButton && (
-          <Button size="sm" className="h-8 w-8 p-0 sm:hidden" onClick={() => setAddDialogOpen(true)}>
+          <Button size="sm" className="h-8 w-8 p-0 sm:hidden shadow-sm" onClick={() => setAddDialogOpen(true)}>
             <Plus className="w-4 h-4" />
           </Button>
         )}
 
         {/* Settings Menu */}
-          <SettingsMenu user={currentUser}>
+        <SettingsMenu user={currentUser}>
           <Button
             variant="ghost"
             className={cn(
-              'h-9 max-w-[11rem] justify-between rounded-full border px-2.5 shadow-xs',
+              'h-9 max-w-[11rem] justify-between rounded-full border px-2 shadow-xs transition-all duration-200',
               chipBorderClass,
               backgroundImage
                 ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40'
-                : 'bg-background/70 hover:bg-background/70',
+                : 'bg-background/80 hover:bg-background',
             )}
             style={chipSurfaceStyle}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-primary/10 text-[11px] font-bold text-primary ring-1 ring-primary/10">
                 {userInitial}
               </span>
-              <span className="max-w-[6.5rem] truncate text-sm text-foreground lg:max-w-[8.5rem]">
+              <span className="max-w-[6.5rem] truncate text-sm font-medium text-foreground lg:max-w-[8.5rem]">
                 {userDisplayName}
               </span>
             </span>
-            <ChevronDown className="h-4 w-4 text-muted-foreground" />
+            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/70" />
           </Button>
         </SettingsMenu>
       </div>

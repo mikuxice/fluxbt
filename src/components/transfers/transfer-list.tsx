@@ -224,19 +224,19 @@ export function TransferList({
     return (
       <div className="h-full flex flex-col items-center justify-center text-center p-4 sm:p-8">
         <div className={cn(
-          'rounded-full bg-muted flex items-center justify-center mb-4',
-          isMobile ? 'w-12 h-12' : 'w-14 h-14'
+          'rounded-2xl bg-muted/50 flex items-center justify-center mb-4',
+          isMobile ? 'w-14 h-14' : 'w-16 h-16'
         )}>
-          <Search className={cn('text-muted-foreground', isMobile ? 'w-6 h-6' : 'w-7 h-7')} />
+          <Search className={cn('text-muted-foreground/40', isMobile ? 'w-6 h-6' : 'w-7 h-7')} />
         </div>
         <h3 className={cn(
-          'font-medium text-foreground mb-2',
+          'font-medium text-foreground/80 mb-1.5',
           isMobile ? 'text-xs' : 'text-sm'
         )}>
           {t('empty.noResults')}
         </h3>
         <p className={cn(
-          'text-muted-foreground max-w-xs',
+          'text-muted-foreground/60 max-w-xs',
           isMobile ? 'text-[10px]' : 'text-xs'
         )}>
           {t('empty.tryDifferent')}
@@ -276,7 +276,7 @@ export function TransferList({
     return (
       <div className="flex h-full min-h-0 flex-col">
         {/* Mobile sort header */}
-        <div className="flex items-center justify-between px-3 py-2 border-b border-border bg-muted/30">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-border/60 bg-muted/20">
           <span className="text-xs text-muted-foreground">
             {torrents.length} {t('transfers.items')}
           </span>
@@ -342,7 +342,7 @@ export function TransferList({
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* Table Header */}
-      <div className="hidden sm:flex items-center gap-2 px-4 py-2 border-b border-border bg-muted/30 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+      <div className="hidden sm:flex items-center gap-2 px-4 py-2.5 border-b border-border/60 bg-muted/20 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest">
         {/* Header checkbox */}
         {onToggleAllVisible && (
           <div className="w-5 shrink-0" onClick={onToggleAllVisible}>

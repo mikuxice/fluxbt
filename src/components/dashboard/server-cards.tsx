@@ -36,28 +36,34 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
     <div
       onClick={onClick}
       className={cn(
-        'relative overflow-hidden rounded-lg border',
+        'relative overflow-hidden rounded-xl border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
         hasBackground ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
         'transition-all duration-200',
-        isOnline && onClick && 'cursor-pointer hover:border-primary/30',
-        !isOnline && 'opacity-75',
-        isSelected && 'ring-2 ring-primary border-primary'
+        isOnline && onClick && 'cursor-pointer hover:border-primary/20',
+        !isOnline && 'opacity-70',
+        isSelected && 'ring-2 ring-primary/60 border-primary/40',
+        'card-highlight'
       )}
       style={cardSurfaceStyle}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-2 mb-2 sm:mb-4">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div className={cn(
-            'rounded-lg flex-shrink-0',
+            'rounded-xl flex-shrink-0 relative',
             isMobile ? 'p-1.5' : 'p-2',
             isOnline ? 'bg-emerald-500/10' : 'bg-red-500/10'
           )}>
             <Server className={cn(
               isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4',
               isOnline ? 'text-emerald-500' : 'text-red-500'
+            )} />
+            <span className={cn(
+              'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2',
+              hasBackground ? 'border-white/10' : 'border-card',
+              isOnline ? 'bg-emerald-500 status-dot-active' : 'bg-red-500'
             )} />
           </div>
           <div className="min-w-0">
@@ -68,16 +74,16 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
               {server.name}
             </h3>
             <p className={cn(
-              'text-muted-foreground font-mono truncate',
-              isMobile ? 'text-[10px]' : 'text-xs'
+              'text-muted-foreground/70 font-mono truncate',
+              isMobile ? 'text-[10px]' : 'text-[11px]'
             )}>
               {server.host}:{server.port}
             </p>
           </div>
         </div>
         <span className={cn(
-          'text-muted-foreground font-mono flex-shrink-0',
-          isMobile ? 'text-[10px]' : 'text-xs'
+          'text-muted-foreground/50 font-mono flex-shrink-0',
+          isMobile ? 'text-[10px]' : 'text-[11px]'
         )}>
           {formatServerVersion(server.version)}
         </span>
@@ -88,14 +94,14 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
         <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-2 sm:mb-4">
           <div className={cn(
             'flex items-center gap-1.5 sm:gap-2 rounded-lg',
-            isMobile ? 'p-1.5' : 'p-2',
-            'bg-blue-500/10'
+            isMobile ? 'p-1.5' : 'p-2.5',
+            'bg-blue-500/8 border border-blue-500/10'
           )}>
-            <div className="p-1 rounded bg-blue-500/20 flex-shrink-0">
+            <div className="p-1 rounded-md bg-blue-500/15 flex-shrink-0">
               <ArrowDown className="w-3 h-3 text-blue-500" />
             </div>
             <span className={cn(
-              'font-semibold text-blue-500 font-mono whitespace-nowrap',
+              'font-bold text-blue-500 font-mono whitespace-nowrap tabular-nums',
               isMobile ? 'text-xs' : 'text-sm'
             )}>
               {formatSpeed(server.downloadSpeed)}
@@ -105,19 +111,20 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
                 data={server.downloadSpeedHistory}
                 color="#3b82f6"
                 height={isMobile ? 16 : 20}
+                fillOpacity={0.12}
               />
             </div>
           </div>
           <div className={cn(
             'flex items-center gap-1.5 sm:gap-2 rounded-lg',
-            isMobile ? 'p-1.5' : 'p-2',
-            'bg-emerald-500/10'
+            isMobile ? 'p-1.5' : 'p-2.5',
+            'bg-emerald-500/8 border border-emerald-500/10'
           )}>
-            <div className="p-1 rounded bg-emerald-500/20 flex-shrink-0">
+            <div className="p-1 rounded-md bg-emerald-500/15 flex-shrink-0">
               <ArrowUp className="w-3 h-3 text-emerald-500" />
             </div>
             <span className={cn(
-              'font-semibold text-emerald-500 font-mono whitespace-nowrap',
+              'font-bold text-emerald-500 font-mono whitespace-nowrap tabular-nums',
               isMobile ? 'text-xs' : 'text-sm'
             )}>
               {formatSpeed(server.uploadSpeed)}
@@ -127,6 +134,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
                 data={server.uploadSpeedHistory}
                 color="#10b981"
                 height={isMobile ? 16 : 20}
+                fillOpacity={0.12}
               />
             </div>
           </div>
@@ -135,11 +143,11 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
         <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-2 sm:mb-4">
           <div className={cn(
             'flex items-center justify-center rounded-lg',
-            isMobile ? 'p-1.5' : 'p-2',
-            'bg-red-500/10 border border-red-500/20 col-span-2'
+            isMobile ? 'p-2' : 'p-3',
+            'bg-red-500/8 border border-red-500/15 col-span-2'
           )}>
             <span className={cn(
-              'font-medium text-red-500',
+              'font-semibold text-red-500/80',
               isMobile ? 'text-xs' : 'text-sm'
             )}>
               {t('server.offline')}
@@ -191,7 +199,7 @@ export function ServerCards({ servers, selectedServerId, onServerChange, isMobil
   return (
     <div>
       <h2 className={cn(
-        'font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2',
+        'font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2 section-heading',
         isMobile ? 'text-xs' : 'text-sm'
       )}>
         {t('dashboard.serverOverview')}

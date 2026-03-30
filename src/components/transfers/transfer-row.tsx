@@ -53,11 +53,11 @@ export const MobileTransferRow = memo(function MobileTransferRow({
       data-torrent-row
       onClick={handleClick}
       className={cn(
-        'p-3 rounded-lg border cursor-pointer transition-all duration-150',
-        'bg-card border-border',
-        'active:scale-[0.98]',
-        isSelected && 'ring-2 ring-primary border-primary',
-        isChecked && 'bg-primary/5 border-primary/50'
+        'p-3 rounded-xl border cursor-pointer transition-all duration-150',
+        'bg-card border-border/60',
+        'active:scale-[0.98] card-highlight',
+        isSelected && 'ring-2 ring-primary/60 border-primary/40',
+        isChecked && 'bg-primary/5 border-primary/40'
       )}
     >
       {/* Header */}
@@ -190,10 +190,10 @@ export const TransferRow = memo(function TransferRow({
       onClick={handleRowClick}
       className={cn(
         'group flex items-center gap-2 px-4 py-3 cursor-pointer',
-        'border-b border-border/50 transition-colors duration-150',
-        'hover:bg-accent/30',
-        isSelected && 'bg-accent/50',
-        isChecked && 'bg-primary/5'
+        'border-b border-border/40 transition-all duration-150',
+        'hover:bg-accent/25',
+        isSelected && 'bg-accent/40 border-l-2 border-l-primary',
+        isChecked && 'bg-primary/5 border-l-2 border-l-primary/50'
       )}
     >
       {/* Checkbox */}
@@ -207,10 +207,10 @@ export const TransferRow = memo(function TransferRow({
       <div className="w-1 flex-shrink-0">
         <div
           className={cn(
-            'w-1 h-10 rounded-full',
-            torrent.status === 'downloading' && 'bg-blue-500',
+            'w-1 h-10 rounded-full transition-colors',
+            torrent.status === 'downloading' && 'bg-blue-500 status-dot-active',
             torrent.status === 'seeding' && 'bg-emerald-500',
-            torrent.status === 'paused' && 'bg-slate-500',
+            torrent.status === 'paused' && 'bg-slate-400/50',
             torrent.status === 'error' && 'bg-red-500'
           )}
         />
@@ -221,19 +221,19 @@ export const TransferRow = memo(function TransferRow({
         <h3 className="text-sm font-medium text-foreground truncate max-w-[350px] lg:max-w-[450px] mb-1" title={torrent.name}>
           {torrent.name}
         </h3>
-        <div className="flex items-center gap-1.5 flex-wrap text-xs text-muted-foreground">
+        <div className="flex items-center gap-1 flex-wrap text-xs text-muted-foreground">
           {torrent.trackers[0] && (
-            <span className="px-1.5 py-0.5 rounded bg-orange-500/10 text-orange-500 border border-orange-500/20 text-[10px] font-mono">
+            <span className="px-1.5 py-0.5 rounded-md bg-orange-500/8 text-orange-500 border border-orange-500/15 text-[10px] font-mono font-medium">
               {getTrackerHostLabel(torrent.trackers[0])}
             </span>
           )}
           {torrent.tags.map((tag) => (
-            <span key={tag} className="px-1.5 py-0.5 rounded bg-muted text-muted-foreground text-[10px]">
+            <span key={tag} className="px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground text-[10px]">
               {tag}
             </span>
           ))}
           {categoryBadgeLabel && (
-            <span className="px-1.5 py-0.5 rounded bg-secondary text-secondary-foreground text-[10px]">
+            <span className="px-1.5 py-0.5 rounded-md bg-secondary text-secondary-foreground text-[10px]">
               {categoryBadgeLabel}
             </span>
           )}
@@ -263,32 +263,32 @@ export const TransferRow = memo(function TransferRow({
       {/* Download Speed Column - w-20 lg:w-24 */}
       <div className="w-20 lg:w-24 flex-shrink-0">
         {torrent.downloadSpeed > 0 ? (
-          <div className="flex items-center gap-1 text-xs text-blue-500 font-mono">
+          <div className="flex items-center gap-1 text-xs text-blue-500 font-mono tabular-nums">
             <ArrowDown className="w-3 h-3 flex-shrink-0" />
-            <span>{formatSpeedShort(torrent.downloadSpeed)}</span>
+            <span className="font-semibold">{formatSpeedShort(torrent.downloadSpeed)}</span>
           </div>
         ) : (
-          <span className="text-xs text-muted-foreground">—</span>
+          <span className="text-xs text-muted-foreground/40">—</span>
         )}
       </div>
 
       {/* Upload Speed Column - w-20 lg:w-24 */}
       <div className="w-20 lg:w-24 flex-shrink-0">
         {torrent.uploadSpeed > 0 ? (
-          <div className="flex items-center gap-1 text-xs text-emerald-500 font-mono">
+          <div className="flex items-center gap-1 text-xs text-emerald-500 font-mono tabular-nums">
             <ArrowUp className="w-3 h-3 flex-shrink-0" />
-            <span>{formatSpeedShort(torrent.uploadSpeed)}</span>
+            <span className="font-semibold">{formatSpeedShort(torrent.uploadSpeed)}</span>
           </div>
         ) : (
-          <span className="text-xs text-muted-foreground">—</span>
+          <span className="text-xs text-muted-foreground/40">—</span>
         )}
       </div>
 
       {/* Ratio Column - w-16 */}
       <div className="w-16 flex-shrink-0">
         <span className={cn(
-          "text-xs font-mono",
-          torrent.ratio >= 1 ? "text-emerald-500" : "text-muted-foreground"
+          "text-xs font-mono tabular-nums font-medium",
+          torrent.ratio >= 1 ? "text-emerald-500" : "text-muted-foreground/70"
         )}>
           {torrent.ratio.toFixed(2)}
         </span>

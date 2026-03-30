@@ -37,13 +37,13 @@ export function mapQbittorrentStateToStatus(state: string): TorrentStatus {
 export function getStatusBgColor(status: TorrentStatus): string {
   switch (status) {
     case 'downloading':
-      return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
+      return 'bg-blue-500/8 text-blue-500 border-blue-500/15';
     case 'seeding':
-      return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20';
+      return 'bg-emerald-500/8 text-emerald-500 border-emerald-500/15';
     case 'paused':
-      return 'bg-slate-500/10 text-slate-500 border-slate-500/20';
+      return 'bg-slate-500/8 text-slate-400 border-slate-500/15';
     case 'error':
-      return 'bg-red-500/10 text-red-500 border-red-500/20';
+      return 'bg-red-500/8 text-red-500 border-red-500/15';
     default:
       return 'bg-muted text-muted-foreground border-border';
   }

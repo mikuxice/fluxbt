@@ -46,26 +46,26 @@ function StatCard({
 
   return (
     <div className={cn(
-      'relative overflow-hidden rounded-lg border',
+      'relative overflow-hidden rounded-xl border',
       isMobile ? 'p-3' : 'p-4',
       cardBorderClass,
       hasBackground ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
-      'transition-all duration-200 hover:border-primary/30',
-      'group'
+      'transition-all duration-200 hover:border-primary/20',
+      'card-highlight group'
     )}
     style={cardSurfaceStyle}>
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-2.5 sm:gap-3">
         <div className={cn(
-          'rounded-lg flex-shrink-0',
-          isMobile ? 'p-1.5' : 'p-2',
+          'rounded-xl flex-shrink-0',
+          isMobile ? 'p-2' : 'p-2.5',
           iconBgColor
         )}>
           <Icon className={cn(isMobile ? 'w-4 h-4' : 'w-5 h-5', iconColor)} />
         </div>
         <div className="flex-shrink-0">
           <p className={cn(
-            'font-medium text-muted-foreground uppercase tracking-wider whitespace-nowrap',
-            isMobile ? 'text-[10px]' : 'text-xs'
+            'font-semibold text-muted-foreground/70 uppercase tracking-widest whitespace-nowrap',
+            isMobile ? 'text-[9px]' : 'text-[10px]'
           )}>
             {label}
           </p>
@@ -83,11 +83,12 @@ function StatCard({
           )}
         </div>
         {sparklineData && sparklineData.length > 0 && (
-          <div className="flex-1 min-w-0 self-end pb-1">
+          <div className="flex-1 min-w-0 self-end pb-1 opacity-70 group-hover:opacity-100 transition-opacity">
             <Sparkline
               data={sparklineData}
               color={sparklineColor || 'currentColor'}
-              height={isMobile ? 24 : 32}
+              height={isMobile ? 24 : 36}
+              fillOpacity={0.12}
             />
           </div>
         )}
@@ -168,68 +169,35 @@ export function AllTimeStats({ stats, isMobile = false }: AllTimeStatsProps) {
   const cardBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
   const cardSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
 
+  const cards = [
+    {
+      icon: ArrowDown,
+      label: t('dashboard.allTimeDownloaded'),
+      value: formatBytes(stats.allTimeDownloaded),
+      iconBgColor: 'bg-blue-500/10',
+      iconColor: 'text-blue-500',
+      valueColor: 'text-blue-500',
+    },
+    {
+      icon: ArrowUp,
+      label: t('dashboard.allTimeUploaded'),
+      value: formatBytes(stats.allTimeUploaded),
+      iconBgColor: 'bg-emerald-500/10',
+      iconColor: 'text-emerald-500',
+      valueColor: 'text-emerald-500',
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4">
-      <div className={cn(
-        'relative overflow-hidden rounded-lg border',
-        isMobile ? 'p-3' : 'p-4',
-        cardBorderClass,
-        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
-      )}
-      style={cardSurfaceStyle}>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className={cn(
-            'rounded-lg bg-blue-500/10 flex-shrink-0',
-            isMobile ? 'p-1.5' : 'p-2'
-          )}>
-            <ArrowDown className={cn('text-blue-500', isMobile ? 'w-4 h-4' : 'w-5 h-5')} />
-          </div>
-          <div className="min-w-0">
-            <p className={cn(
-              'font-medium text-muted-foreground uppercase tracking-wider truncate',
-              isMobile ? 'text-[10px]' : 'text-xs'
-            )}>
-              {t('dashboard.allTimeDownloaded')}
-            </p>
-            <p className={cn(
-              'font-bold text-blue-500 mt-0.5 sm:mt-1 truncate',
-              isMobile ? 'text-base' : 'text-2xl'
-            )}>
-              {formatBytes(stats.allTimeDownloaded)}
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className={cn(
-        'relative overflow-hidden rounded-lg border',
-        isMobile ? 'p-3' : 'p-4',
-        cardBorderClass,
-        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
-      )}
-      style={cardSurfaceStyle}>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className={cn(
-            'rounded-lg bg-emerald-500/10 flex-shrink-0',
-            isMobile ? 'p-1.5' : 'p-2'
-          )}>
-            <ArrowUp className={cn('text-emerald-500', isMobile ? 'w-4 h-4' : 'w-5 h-5')} />
-          </div>
-          <div className="min-w-0">
-            <p className={cn(
-              'font-medium text-muted-foreground uppercase tracking-wider truncate',
-              isMobile ? 'text-[10px]' : 'text-xs'
-            )}>
-              {t('dashboard.allTimeUploaded')}
-            </p>
-            <p className={cn(
-              'font-bold text-emerald-500 mt-0.5 sm:mt-1 truncate',
-              isMobile ? 'text-base' : 'text-2xl'
-            )}>
-              {formatBytes(stats.allTimeUploaded)}
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className={cn(
+      'grid gap-3 sm:gap-4',
+      isMobile
+        ? 'grid-cols-2'
+        : 'grid-cols-2 sm:grid-cols-4'
+    )}>
+      {cards.map((card, index) => (
+        <StatCard key={index} {...card} isMobile={isMobile} hasBackground={Boolean(backgroundImage)} />
+      ))}
     </div>
   );
 }

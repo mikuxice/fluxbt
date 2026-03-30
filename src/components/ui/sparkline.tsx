@@ -70,9 +70,13 @@ export function Sparkline({
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
     >
-      {/* Fill area */}
-      <path d={areaD} fill={color} fillOpacity={fillOpacity} />
-      {/* Line */}
+      <defs>
+        <linearGradient id={`sparkline-grad-${color.replace('#', '')}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity={fillOpacity * 2.5} />
+          <stop offset="100%" stopColor={color} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <path d={areaD} fill={`url(#sparkline-grad-${color.replace('#', '')})`} />
       <path
         d={pathD}
         fill="none"

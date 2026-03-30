@@ -174,7 +174,7 @@ function SidebarContent({
           isCollapsed ? 'justify-center' : ''
         )}>
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0">
+            <div className="w-8 h-8 overflow-hidden flex-shrink-0">
               <Image
                 src="/logo.svg"
                 alt="FluxBT logo"
@@ -184,15 +184,14 @@ function SidebarContent({
                 className="h-8 w-8"
               />
             </div>
-            {/* App name - hidden when collapsed */}
             <div className={cn(
-              'transition-opacity duration-200',
+              'transition-all duration-200',
               isCollapsed ? 'opacity-0 w-0 overflow-hidden' : 'opacity-100'
             )}>
-              <h1 className="text-sm font-semibold text-sidebar-foreground whitespace-nowrap">
+              <h1 className="text-sm font-bold text-sidebar-foreground whitespace-nowrap tracking-tight">
                 {t('app.name')}
               </h1>
-              <p className="text-xs text-muted-foreground whitespace-nowrap">{t('app.subtitle')}</p>
+              <p className="text-[11px] text-muted-foreground whitespace-nowrap">{t('app.subtitle')}</p>
             </div>
           </div>
         </div>
@@ -206,26 +205,33 @@ function SidebarContent({
             <button
               onClick={() => setServerDropdownOpen(!serverDropdownOpen)}
               className={cn(
-                'w-full px-3 py-2 rounded-lg border-2 text-left',
-                'transition-colors',
+                'w-full px-3 py-2.5 rounded-lg border text-left',
+                'transition-all duration-200',
                 backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
-                selectedServer.status === 'online' ? 'border-emerald-500/50' : 'border-red-500/50',
-                'hover:border-primary/50'
+                selectedServer.status === 'online'
+                  ? 'border-emerald-500/30 hover:border-emerald-500/50'
+                  : 'border-red-500/30 hover:border-red-500/50',
+                'card-highlight hover-lift'
               )}
               style={cardSurfaceStyle}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Server className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm font-medium text-card-foreground truncate">
+                <div className={cn(
+                  'w-2 h-2 rounded-full flex-shrink-0',
+                  selectedServer.status === 'online'
+                    ? 'bg-emerald-500 status-dot-active'
+                    : 'bg-red-500'
+                )} />
+                <span className="text-sm font-semibold text-card-foreground truncate">
                   {selectedServer.name}
                 </span>
                 <ChevronDown className={cn(
-                  'w-4 h-4 text-muted-foreground ml-auto transition-transform flex-shrink-0',
+                  'w-3.5 h-3.5 text-muted-foreground ml-auto transition-transform duration-200 flex-shrink-0',
                   serverDropdownOpen && 'rotate-180'
                 )} />
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground font-mono truncate">
+              <div className="flex items-center gap-2 pl-4">
+                <span className="text-[11px] text-muted-foreground font-mono truncate">
                   {selectedServer.host}:{selectedServer.port}
                 </span>
               </div>
@@ -324,30 +330,33 @@ function SidebarContent({
         )}
 
         {/* Navigation */}
-        <ScrollArea className="flex-1 px-2 py-2">
-          <div className="space-y-1">
+        <ScrollArea className="flex-1 px-2 py-3">
+          <div className="space-y-0.5">
             <Button
               variant="ghost"
               onClick={() => handleNavClick(onDashboardClick)}
               className={cn(
-                isCollapsed ? 'w-full justify-center' : 'w-full justify-start gap-2',
-                'h-9 text-sm',
+                isCollapsed ? 'w-full justify-center' : 'w-full justify-start gap-2.5',
+                'h-9 text-sm rounded-lg relative',
                 isDashboard
-                  ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                  : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+                  ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                  : 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
               )}
             >
-              <LayoutDashboard className="w-4 h-4 flex-shrink-0" />
+              {isDashboard && !isCollapsed && (
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-primary" />
+              )}
+              <LayoutDashboard className={cn('w-4 h-4 flex-shrink-0', isDashboard && 'text-primary')} />
               {!isCollapsed && <span>{t('navigation.dashboard')}</span>}
             </Button>
           </div>
 
-          <Separator className="my-2" />
+          <Separator className="my-3 opacity-50" />
 
           {/* Status Section */}
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             {!isCollapsed && (
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider px-2 mb-2">
+              <p className="text-[10px] font-semibold text-muted-foreground/70 uppercase tracking-widest px-2 mb-2">
                 {t('navigation.status')}
               </p>
             )}
@@ -358,18 +367,21 @@ function SidebarContent({
               onClick={() => handleNavClick(() => onFilterChange('all'))}
               className={cn(
                 isCollapsed ? 'w-full justify-center' : 'w-full justify-between',
-                'h-9 text-sm',
+                'h-9 text-sm rounded-lg relative',
                 activeFilter === 'all'
-                  ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                  : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+                  ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                  : 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
               )}
             >
-              <div className={cn('flex items-center', isCollapsed ? '' : 'gap-2')}>
-                <List className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+              {activeFilter === 'all' && !isCollapsed && (
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-primary" />
+              )}
+              <div className={cn('flex items-center', isCollapsed ? '' : 'gap-2.5')}>
+                <List className={cn('w-4 h-4 flex-shrink-0', activeFilter === 'all' ? 'text-primary' : 'text-muted-foreground')} />
                 {!isCollapsed && <span>{t('status.all')}</span>}
               </div>
               {!isCollapsed && (
-                <Badge variant="secondary" className="h-5 px-1.5 text-xs flex-shrink-0">
+                <Badge variant="secondary" className="h-5 min-w-[1.5rem] justify-center px-1.5 text-[10px] font-semibold flex-shrink-0">
                   {getCount('all')}
                 </Badge>
               )}
@@ -379,6 +391,7 @@ function SidebarContent({
             {statuses.map((status) => {
               const Icon = statusIcons[status];
               const count = getCount(status);
+              const isActive = activeFilter === status;
 
               return (
                 <Button
@@ -387,18 +400,21 @@ function SidebarContent({
                   onClick={() => handleNavClick(() => onFilterChange(status))}
                   className={cn(
                     isCollapsed ? 'w-full justify-center' : 'w-full justify-between',
-                    'h-9 text-sm',
-                    activeFilter === status
-                      ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                      : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+                    'h-9 text-sm rounded-lg relative',
+                    isActive
+                      ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                      : 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
                   )}
                 >
-                  <div className={cn('flex items-center', isCollapsed ? '' : 'gap-2')}>
+                  {isActive && !isCollapsed && (
+                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-primary" />
+                  )}
+                  <div className={cn('flex items-center', isCollapsed ? '' : 'gap-2.5')}>
                     <Icon className={cn('w-4 h-4 flex-shrink-0', statusColors[status])} />
                     {!isCollapsed && <span>{t(`status.${status}`)}</span>}
                   </div>
                   {!isCollapsed && (
-                    <Badge variant="secondary" className="h-5 px-1.5 text-xs flex-shrink-0">
+                    <Badge variant="secondary" className="h-5 min-w-[1.5rem] justify-center px-1.5 text-[10px] font-semibold flex-shrink-0">
                       {count}
                     </Badge>
                   )}
@@ -411,7 +427,7 @@ function SidebarContent({
         {/* Footer */}
         <div className={cn('p-3 border-t', sidebarBorderClass)}>
           {!isCollapsed ? (
-            <p className="text-xs text-muted-foreground text-center">
+            <p className="text-[11px] text-muted-foreground/60 text-center font-mono">
               {selectedServer ? formatServerVersion(selectedServer.version) : t('server.connecting')}
             </p>
           ) : (
@@ -419,7 +435,7 @@ function SidebarContent({
               variant="ghost"
               size="icon"
               onClick={() => onCollapsedChange?.(false)}
-              className="w-full h-8"
+              className="w-full h-8 text-muted-foreground hover:text-foreground"
             >
               <ChevronRight className="w-4 h-4" />
             </Button>

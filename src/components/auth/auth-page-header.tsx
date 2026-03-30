@@ -17,12 +17,12 @@ export function AuthPageHeader({ mode }: AuthPageHeaderProps) {
 
   return (
     <>
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-        <Image src="/logo.svg" alt="FluxBT logo" width={36} height={36} className="h-9 w-9" priority />
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary/15 to-primary/5 ring-1 ring-primary/10 shadow-lg">
+        <Image src="/logo.svg" alt="FluxBT logo" width={40} height={40} className="h-10 w-10" priority />
       </div>
-      <div className="space-y-1">
-        <CardTitle className="text-2xl">{t(titleKey)}</CardTitle>
-        <CardDescription>{t(descriptionKey)}</CardDescription>
+      <div className="space-y-1.5">
+        <CardTitle className="text-2xl font-bold tracking-tight">{t(titleKey)}</CardTitle>
+        <CardDescription className="text-muted-foreground/70">{t(descriptionKey)}</CardDescription>
       </div>
     </>
   );

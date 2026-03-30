@@ -60,15 +60,16 @@ export function UploadDistributionMap({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-lg border',
+        'relative overflow-hidden rounded-xl border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
         backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+        'card-highlight',
       )}
       style={cardSurfaceStyle}
     >
       {items.length === 0 ? (
-        <div className="flex min-h-[240px] items-center justify-center text-sm text-muted-foreground">
+        <div className="flex min-h-[240px] items-center justify-center text-sm text-muted-foreground/60">
           {t('empty.noResults')}
         </div>
       ) : (
@@ -124,16 +125,16 @@ export function UploadDistributionMap({
 
           <div
             className={cn(
-              'mt-3 grid gap-2',
+              'mt-3 grid gap-1.5',
               isMobile ? 'grid-cols-2 text-[10px]' : 'grid-cols-2 text-xs',
             )}
           >
             {legendData.map((item) => (
-              <div key={item.id} className="flex items-center justify-between gap-2">
-                <span className="truncate text-muted-foreground">
+              <div key={item.id} className="flex items-center justify-between gap-2 group/item">
+                <span className="truncate text-muted-foreground/70 group-hover/item:text-foreground transition-colors">
                   {item.countryName || item.countryCode}
                 </span>
-                <span className="font-mono font-medium text-emerald-500">
+                <span className="font-mono font-semibold text-emerald-500 tabular-nums">
                   {formatBytes(item.uploadBytes)}
                 </span>
               </div>
@@ -147,8 +148,8 @@ export function UploadDistributionMap({
               isMobile ? 'text-xs' : 'text-sm',
             )}
           >
-            <span className="text-muted-foreground">{t('dashboard.todayUploaded')}</span>
-            <span className="font-mono font-semibold text-emerald-500">{formatBytes(totalUploaded)}</span>
+            <span className="text-muted-foreground/70">{t('dashboard.todayUploaded')}</span>
+            <span className="font-mono font-bold text-emerald-500 tabular-nums">{formatBytes(totalUploaded)}</span>
           </div>
 
         </>

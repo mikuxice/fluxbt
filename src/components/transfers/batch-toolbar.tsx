@@ -169,7 +169,7 @@ export function BatchToolbar({
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className="overflow-hidden border-b border-border"
       >
-        <div className="flex items-center gap-3 px-4 py-2 bg-primary/5">
+        <div className="flex items-center gap-3 px-4 py-2 bg-primary/5 border-l-2 border-l-primary">
           {/* Left: selection info */}
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onDeselectAll}>

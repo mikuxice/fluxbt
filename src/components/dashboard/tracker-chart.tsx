@@ -8,7 +8,7 @@ import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
 import { formatBytes } from '@/lib/formatters';
 import type { TrackerShare } from '@/lib/types';
 
-const TRACKER_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ef4444', '#6b7280'];
+const TRACKER_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ef4444', '#64748b'];
 
 interface TrackerPieChartProps {
   shares: TrackerShare[];
@@ -78,35 +78,36 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-lg border',
+        'relative overflow-hidden rounded-xl border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
         backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
-        'flex flex-col',
+        'flex flex-col card-highlight',
       )}
       style={cardSurfaceStyle}
     >
       {segments.length === 0 ? (
-        <div className="flex min-h-[240px] flex-1 items-center justify-center text-sm text-muted-foreground">
+        <div className="flex min-h-[240px] flex-1 items-center justify-center text-sm text-muted-foreground/60">
           {t('empty.noResults')}
         </div>
       ) : (
         <>
-          <div className="flex min-h-0 flex-1 items-center justify-center">
+          <div className="flex min-h-0 flex-1 items-center justify-center py-2">
             <div className="relative aspect-square h-full w-full max-h-[180px] max-w-[180px]">
               <svg viewBox="0 0 100 100" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
                 {segments.map((segment) => (
                   <path
                     key={segment.id}
-                    d={createArcPath(segment.startAngle, segment.endAngle, 45, 0)}
+                    d={createArcPath(segment.startAngle, segment.endAngle, 45, 25)}
                     fill={segment.color}
                     className={cn(
-                      'cursor-pointer transition-all duration-150',
-                      hoveredSegment === segment ? 'opacity-100' : 'opacity-90',
+                      'cursor-pointer transition-all duration-200',
+                      hoveredSegment === segment ? 'opacity-100' : 'opacity-85',
                     )}
                     style={{
                       transformOrigin: '50px 50px',
-                      transform: hoveredSegment === segment ? 'scale(1.02)' : 'scale(1)',
+                      transform: hoveredSegment === segment ? 'scale(1.03)' : 'scale(1)',
+                      filter: hoveredSegment === segment ? 'brightness(1.15)' : 'none',
                     }}
                     onMouseEnter={() => setHoveredSegment(segment)}
                     onMouseLeave={() => setHoveredSegment(null)}
@@ -114,41 +115,46 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
                 ))}
               </svg>
 
-              {hoveredSegment && (
-                <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                {hoveredSegment ? (
                   <div
-                  className={cn(
-                    'rounded-md border px-2 py-1 text-center shadow-lg',
-                    tooltipBorderClass,
-                    backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-popover/95 backdrop-blur-sm',
-                  )}
-                  style={tooltipSurfaceStyle}
-                >
-                    <div className="text-xs font-medium text-foreground">{hoveredSegment.name}</div>
-                    <div className="text-[10px] text-muted-foreground">
+                    className={cn(
+                      'rounded-lg border px-2.5 py-1.5 text-center shadow-lg',
+                      tooltipBorderClass,
+                      backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-popover/95 backdrop-blur-sm',
+                    )}
+                    style={tooltipSurfaceStyle}
+                  >
+                    <div className="text-xs font-semibold text-foreground">{hoveredSegment.name}</div>
+                    <div className="text-[10px] text-muted-foreground font-mono">
                       {formatBytes(hoveredSegment.uploadBytes)} ({(hoveredSegment.percentage * 100).toFixed(1)}%)
                     </div>
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-foreground">{segments.length}</div>
+                    <div className="text-[10px] text-muted-foreground/60 uppercase tracking-wider font-semibold">Trackers</div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
           <div
             className={cn(
-              'mt-2 grid gap-x-3 gap-y-1 border-t pt-2',
+              'mt-3 grid gap-x-3 gap-y-1.5 border-t pt-3',
               dividerBorderClass,
               isMobile ? 'grid-cols-2 text-[10px]' : 'grid-cols-3 text-xs',
             )}
           >
             {segments.map((tracker) => (
-              <div key={tracker.id} className="flex items-center gap-1.5">
+              <div key={tracker.id} className="flex items-center gap-1.5 group/legend">
                 <div
-                  className="h-2 w-2 flex-shrink-0 rounded-full"
+                  className="h-2 w-2 flex-shrink-0 rounded-full ring-1 ring-black/5"
                   style={{ backgroundColor: tracker.color }}
                 />
-                <span className="flex-1 truncate text-muted-foreground">{tracker.name}</span>
-                <span className="flex-shrink-0 font-mono text-[10px] font-medium">
+                <span className="flex-1 truncate text-muted-foreground/70 group-hover/legend:text-foreground transition-colors">{tracker.name}</span>
+                <span className="flex-shrink-0 font-mono text-[10px] font-semibold tabular-nums">
                   {(tracker.percentage * 100).toFixed(0)}%
                 </span>
               </div>
@@ -157,13 +163,13 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
 
           <div
             className={cn(
-              'mt-2 flex justify-between border-t pt-2',
+              'mt-3 flex justify-between border-t pt-3',
               dividerBorderClass,
               isMobile ? 'text-xs' : 'text-sm',
             )}
           >
-            <span className="text-muted-foreground">{t('uploadDistribution.totalToday')}</span>
-            <span className="font-mono font-semibold text-emerald-500">{formatBytes(totalUpload)}</span>
+            <span className="text-muted-foreground/70">{t('uploadDistribution.totalToday')}</span>
+            <span className="font-mono font-bold text-emerald-500 tabular-nums">{formatBytes(totalUpload)}</span>
           </div>
         </>
       )}

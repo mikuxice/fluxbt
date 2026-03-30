@@ -11,14 +11,12 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
 import { Slider } from '@/components/ui/slider';
-import { Check, Sun, Moon, Monitor, Languages, Image as ImageIcon, X, Upload, LogOut, Shield, Eye, EyeOff } from 'lucide-react';
+import { Sun, Moon, Monitor, Image as ImageIcon, X, Upload, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   getSessionUserDisplayName,
@@ -128,202 +126,157 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
 
           <DropdownMenuSeparator className="my-2" />
 
-          {/* Theme Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
-            <Sun className="w-3 h-3" />
+          {/* Theme — button toggle */}
+          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-1">
             {t('settings.theme')}
           </DropdownMenuLabel>
-          <DropdownMenuSeparator className="my-1" />
-          <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
-            <DropdownMenuRadioItem
-              value="light"
-              className={cn(
-                'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-                'focus:bg-accent focus:text-accent-foreground',
-                theme === 'light' && 'bg-accent/50'
-              )}
-            >
-              <Sun className="w-4 h-4 text-amber-500" />
-              <span className="flex-1">{t('settings.themeLight')}</span>
-              {theme === 'light' && <Check className="w-4 h-4 text-primary" />}
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem
-              value="dark"
-              className={cn(
-                'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-                'focus:bg-accent focus:text-accent-foreground',
-                theme === 'dark' && 'bg-accent/50'
-              )}
-            >
-              <Moon className="w-4 h-4 text-indigo-400" />
-              <span className="flex-1">{t('settings.themeDark')}</span>
-              {theme === 'dark' && <Check className="w-4 h-4 text-primary" />}
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem
-              value="system"
-              className={cn(
-                'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-                'focus:bg-accent focus:text-accent-foreground',
-                theme === 'system' && 'bg-accent/50'
-              )}
-            >
-              <Monitor className="w-4 h-4 text-muted-foreground" />
-              <span className="flex-1">{t('settings.themeSystem')}</span>
-              {theme === 'system' && <Check className="w-4 h-4 text-primary" />}
-            </DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
+          <div className="mx-2 flex rounded-lg bg-muted/60 p-0.5">
+            {(['light', 'dark', 'system'] as const).map((value) => {
+              const Icon = value === 'light' ? Sun : value === 'dark' ? Moon : Monitor;
+              return (
+                <button
+                  key={value}
+                  onClick={() => setTheme(value)}
+                  className={cn(
+                    'flex-1 flex flex-col items-center justify-center gap-0.5 rounded-md py-1.5 text-[10px] font-medium transition-all cursor-pointer',
+                    theme === value
+                      ? 'bg-background text-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{t(`settings.theme${value.charAt(0).toUpperCase() + value.slice(1)}` as 'settings.themeLight')}</span>
+                </button>
+              );
+            })}
+          </div>
 
-          <DropdownMenuSeparator className="my-2" />
-
-          {/* Background Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
+          {/* Background */}
+          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-3 pb-1">
             <ImageIcon className="w-3 h-3" />
             {t('settings.background')}
           </DropdownMenuLabel>
-          <DropdownMenuSeparator className="my-1" />
-          
-          {/* Upload Button */}
-          <DropdownMenuItem
-            onClick={handleUploadClick}
-            className={cn(
-              'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-              'focus:bg-accent focus:text-accent-foreground'
-            )}
-          >
-            <Upload className="w-4 h-4 text-muted-foreground" />
-            <span className="flex-1">{t('settings.uploadBackground')}</span>
-          </DropdownMenuItem>
-
-          {/* Clear Background - only show if has background */}
-          {backgroundImage && (
+          {backgroundImage ? (
+            <>
+              <div className="mx-2 flex rounded-lg bg-muted/60 p-0.5">
+                <button
+                  onClick={handleUploadClick}
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{t('settings.uploadBackground')}</span>
+                </button>
+                <button
+                  onClick={clearBackground}
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium text-destructive/70 hover:text-destructive transition-all cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>{t('settings.clearBackground')}</span>
+                </button>
+              </div>
+              <div className="mx-2 mt-1.5 space-y-2.5 rounded-lg bg-muted/40 px-3 py-2.5">
+                <div>
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1.5">
+                    <span>{t('settings.blur')}</span>
+                    <span className="tabular-nums">{backgroundBlur}px</span>
+                  </div>
+                  <Slider
+                    value={[backgroundBlur]}
+                    onValueChange={([value]) => setBlur(value)}
+                    min={0}
+                    max={20}
+                    step={1}
+                    className="w-full"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1.5">
+                    <span>{t('settings.opacity')}</span>
+                    <span className="tabular-nums">{backgroundOpacity}%</span>
+                  </div>
+                  <Slider
+                    value={[backgroundOpacity]}
+                    onValueChange={([value]) => setOpacity(value)}
+                    min={10}
+                    max={100}
+                    step={5}
+                    className="w-full"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1.5">
+                    <span>{t('settings.surfaceOpacity')}</span>
+                    <span className="tabular-nums">{surfaceOpacity}%</span>
+                  </div>
+                  <Slider
+                    value={[surfaceOpacity]}
+                    onValueChange={([value]) => setSurfaceOpacity(value)}
+                    min={MIN_SURFACE_OPACITY}
+                    max={MAX_SURFACE_OPACITY}
+                    step={5}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+            </>
+          ) : (
             <DropdownMenuItem
-              onClick={clearBackground}
+              onClick={handleUploadClick}
               className={cn(
                 'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-                'focus:bg-accent focus:text-accent-foreground text-destructive'
+                'focus:bg-accent focus:text-accent-foreground'
               )}
             >
-              <X className="w-4 h-4" />
-              <span className="flex-1">{t('settings.clearBackground')}</span>
+              <Upload className="w-4 h-4 text-muted-foreground" />
+              <span className="flex-1">{t('settings.uploadBackground')}</span>
             </DropdownMenuItem>
           )}
 
-          {/* Blur Slider - only show if has background */}
-          {backgroundImage && (
-            <div className="px-2 py-2">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
-                <span>{t('settings.blur')}</span>
-                <span>{backgroundBlur}px</span>
-              </div>
-              <Slider
-                value={[backgroundBlur]}
-                onValueChange={([value]) => setBlur(value)}
-                min={0}
-                max={20}
-                step={1}
-                className="w-full"
-              />
+          {/* Privacy — inset switch */}
+          <DropdownMenuLabel className="px-2 pt-3 pb-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-medium text-muted-foreground">
+                {t('settings.hideServerAddress')}
+              </span>
+              <button
+                role="switch"
+                aria-checked={hideServerAddress}
+                onClick={() => setHideServerAddress(!hideServerAddress)}
+                className={cn(
+                  'relative inline-flex h-[18px] w-8 shrink-0 cursor-pointer rounded-full transition-colors duration-200',
+                  hideServerAddress ? 'bg-primary' : 'bg-muted-foreground/30'
+                )}
+              >
+                <span
+                  className={cn(
+                    'pointer-events-none block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform duration-200 mt-[2px]',
+                    hideServerAddress ? 'translate-x-[15px]' : 'translate-x-[2px]'
+                  )}
+                />
+              </button>
             </div>
-          )}
-
-          {/* Opacity Slider - only show if has background */}
-          {backgroundImage && (
-            <div className="px-2 py-2">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
-                <span>{t('settings.opacity')}</span>
-                <span>{backgroundOpacity}%</span>
-              </div>
-              <Slider
-                value={[backgroundOpacity]}
-                onValueChange={([value]) => setOpacity(value)}
-                min={10}
-                max={100}
-                step={5}
-                className="w-full"
-              />
-            </div>
-          )}
-
-          {backgroundImage && (
-            <div className="px-2 py-2">
-              <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">
-                <span>{t('settings.surfaceOpacity')}</span>
-                <span>{surfaceOpacity}%</span>
-              </div>
-              <Slider
-                value={[surfaceOpacity]}
-                onValueChange={([value]) => setSurfaceOpacity(value)}
-                min={MIN_SURFACE_OPACITY}
-                max={MAX_SURFACE_OPACITY}
-                step={5}
-                className="w-full"
-              />
-            </div>
-          )}
-
-          <DropdownMenuSeparator className="my-2" />
-
-          {/* Privacy Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
-            <Shield className="w-3 h-3" />
-            {t('settings.privacy')}
           </DropdownMenuLabel>
-          <DropdownMenuSeparator className="my-1" />
-          <DropdownMenuItem
-            onClick={() => setHideServerAddress(!hideServerAddress)}
-            className={cn(
-              'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-              'focus:bg-accent focus:text-accent-foreground',
-              hideServerAddress && 'bg-accent/50'
-            )}
-          >
-            {hideServerAddress ? (
-              <EyeOff className="w-4 h-4 text-muted-foreground" />
-            ) : (
-              <Eye className="w-4 h-4 text-muted-foreground" />
-            )}
-            <span className="flex-1">{t('settings.hideServerAddress')}</span>
-            {hideServerAddress && <Check className="w-4 h-4 text-primary" />}
-          </DropdownMenuItem>
 
-          <DropdownMenuSeparator className="my-2" />
-
-          {/* Language Section */}
-          <DropdownMenuLabel className="flex items-center gap-2 text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-1 pb-2">
-            <Languages className="w-3 h-3" />
+          {/* Language — button toggle */}
+          <DropdownMenuLabel className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-widest px-2 pt-3 pb-1">
             {t('settings.language')}
           </DropdownMenuLabel>
-          <DropdownMenuSeparator className="my-1" />
-          <DropdownMenuRadioGroup value={language} onValueChange={(v) => setLanguage(v as 'zh' | 'en')}>
-            <DropdownMenuRadioItem
-              value="zh"
-              className={cn(
-                'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-                'focus:bg-accent focus:text-accent-foreground',
-                language === 'zh' && 'bg-accent/50'
-              )}
-            >
-              <span className="w-4 h-4 flex items-center justify-center text-xs font-medium rounded bg-red-500/10 text-red-500">
-                中
-              </span>
-              <span className="flex-1">{t('languages.zh')}</span>
-              {language === 'zh' && <Check className="w-4 h-4 text-primary" />}
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem
-              value="en"
-              className={cn(
-                'flex items-center gap-2 cursor-pointer rounded-md px-2 py-1.5 text-sm',
-                'focus:bg-accent focus:text-accent-foreground',
-                language === 'en' && 'bg-accent/50'
-              )}
-            >
-              <span className="w-4 h-4 flex items-center justify-center text-xs font-medium rounded bg-blue-500/10 text-blue-500">
-                En
-              </span>
-              <span className="flex-1">{t('languages.en')}</span>
-              {language === 'en' && <Check className="w-4 h-4 text-primary" />}
-            </DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
+          <div className="mx-2 flex rounded-lg bg-muted/60 p-0.5">
+            {(['zh', 'en'] as const).map((lang) => (
+              <button
+                key={lang}
+                onClick={() => setLanguage(lang)}
+                className={cn(
+                  'flex-1 flex items-center justify-center gap-1 rounded-md py-1.5 text-xs font-medium transition-all cursor-pointer',
+                  language === lang
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <span>{t(`languages.${lang}` as 'languages.zh')}</span>
+              </button>
+            ))}
+          </div>
 
           <DropdownMenuSeparator className="my-2" />
 

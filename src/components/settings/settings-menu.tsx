@@ -92,7 +92,7 @@ export function SettingsMenu({ children, user }: SettingsMenuProps) {
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept="image/*,video/mp4,video/webm"
         onChange={handleFileChange}
         className="hidden"
       />

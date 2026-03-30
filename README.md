@@ -1,16 +1,224 @@
-# FluxBT
+<p align="center">
+  <img src="public/logo.svg" width="80" height="80" alt="FluxBT Logo">
+</p>
 
-[English](#english) | [中文](#中文)
+<h1 align="center">FluxBT</h1>
+
+FluxBT 是一个基于 Next.js 16 构建的现代化 BitTorrent 传输管理 Web 应用。它提供了简洁、响应式的界面，用于监控和管理多个服务器上的种子传输。项目集成了用户认证、实时统计、传输管理和多服务器支持，原生适配 qBittorrent 和 Transmission。
+
+FluxBT is a modern BitTorrent transfer manager web application built with Next.js 16. It provides a clean, responsive interface for monitoring and managing torrent transfers across multiple servers. The application features user authentication, real-time statistics, transfer management, and multi-server support with native qBittorrent and Transmission integration.
+
+[中文](#中文) | [English](#english)
+
+---
+
+<a name="中文"></a>
+
+## 中文
+
+### 功能特性
+
+- **用户认证**：基于 NextAuth 的安全登录和注册系统，使用 bcrypt 密码哈希
+- **仪表盘**：实时展示下载/上传速度、活动种子数量和服务器状态，提供图表和世界地图可视化
+- **传输管理**：提供完整的种子列表、状态追踪、进度条、批量操作和单个种子控制（暂停、恢复、删除）
+- **多服务器支持**：可以在同一个界面中连接和管理多个 BitTorrent 服务器
+- **下载器集成**：原生适配 qBittorrent 和 Transmission，支持每日上传快照和 Peer/Tracker 分析
+- **响应式设计**：对桌面端、平板端和移动端都做了适配
+- **主题支持**：支持亮色、暗色和系统主题，并支持自定义背景图片
+- **国际化**：内置中英文双语支持
+- **实时更新体验**：通过动画和视觉反馈增强状态变化的可读性
+- **Toast 通知**：基于 Radix UI 的非侵入式状态通知
+
+### 技术栈
+
+| 类别 | 技术 |
+|------|------|
+| 框架 | Next.js 16 (App Router) |
+| 语言 | TypeScript |
+| 样式 | Tailwind CSS 4 |
+| UI 组件 | shadcn/ui, Radix UI |
+| 认证 | NextAuth, bcryptjs |
+| 状态管理 | React Context |
+| 动画 | Framer Motion |
+| 图表 | Custom SVG |
+| 地图 | react-simple-maps |
+| 图标 | Lucide React |
+| 数据库 | SQLite via Prisma ORM |
+| 校验 | Zod |
+| 测试 | Vitest |
+| 图片处理 | Sharp |
+| 包管理器 | npm |
+
+### 项目结构
+
+```text
+fluxbt/
+├── src/
+│   ├── app/                       # Next.js App Router 页面
+│   │   ├── layout.tsx             # 根布局与 providers
+│   │   ├── page.tsx               # 主应用页面
+│   │   ├── globals.css            # 全局样式
+│   │   ├── login/                 # 登录页面
+│   │   ├── register/              # 注册页面
+│   │   └── api/                   # API 路由
+│   │       ├── auth/              #   NextAuth 和注册接口
+│   │       ├── servers/           #   服务器 CRUD 与种子操作
+│   │       ├── app/               #   应用状态接口
+│   │       └── user/              #   用户设置（时区等）
+│   ├── components/
+│   │   ├── ui/                    # shadcn/ui 基础组件
+│   │   ├── app/                   # 应用级包裹组件
+│   │   ├── auth/                  # 认证相关组件
+│   │   ├── layout/                # 布局组件（侧边栏、顶栏）
+│   │   ├── dashboard/             # 仪表盘页面组件
+│   │   ├── transfers/             # 传输管理组件
+│   │   ├── servers/               # 服务器管理组件
+│   │   ├── settings/              # 设置菜单组件
+│   │   ├── theme/                 # 主题提供者
+│   │   └── background/            # 背景图片组件
+│   ├── contexts/                  # React 上下文（国际化、背景）
+│   ├── data/                      # 静态数据（世界国家 GeoJSON）
+│   ├── hooks/                     # 自定义 React Hooks
+│   ├── lib/                       # 核心逻辑与工具函数
+│   │   ├── auth/                  #   认证配置、会话、路由
+│   │   ├── downloaders/           #   下载器适配接口及实现
+│   │   ├── qbittorrent/           #   qBittorrent API 客户端与映射
+│   │   ├── transmission/          #   Transmission RPC 客户端与映射
+│   │   ├── servers/               #   服务器管理逻辑与 Schema
+│   │   └── users/                 #   用户数据存取
+│   ├── messages/                  # 国际化翻译文件（en、zh）
+│   └── types/                     # TypeScript 类型声明文件
+├── prisma/                        # Prisma 数据模型（SQLite）
+├── public/                        # 静态资源
+├── scripts/                       # 运行时和构建辅助脚本
+└── docker-compose.yml             # Docker Compose 部署配置
+```
+
+### 快速开始
+
+#### 环境要求
+
+- Node.js 18+（含 npm）
+- npm 10+
+
+#### 安装步骤
+
+1. **克隆仓库**
+   ```bash
+   git clone <repository-url>
+   cd fluxbt
+   ```
+
+2. **安装依赖**
+   ```bash
+   npm install
+   ```
+
+3. **创建环境变量**
+   ```bash
+   cp .env.example .env
+   ```
+   然后编辑 `.env`，替换其中的占位密钥：
+   - `NEXTAUTH_SECRET` — 用于签名会话的随机字符串
+   - `SERVER_CREDENTIALS_SECRET` — 用于加密存储的服务器密码的随机字符串
+
+4. **初始化数据库**
+   ```bash
+   npm run db:push
+   ```
+
+5. **启动开发服务器**
+   ```bash
+   npm run dev
+   ```
+
+6. **打开浏览器**
+   访问 `http://localhost:3000`
+
+### 可用脚本
+
+| 命令 | 说明 |
+|------|------|
+| `npm run dev` | 启动开发服务器 |
+| `npm run build` | 构建生产版本 |
+| `npm run start` | 启动生产服务器 |
+| `npm run lint` | 运行 ESLint 检查 |
+| `npm run test` | 运行 Vitest 测试 |
+| `npm run db:push` | 将 Prisma 模型同步到数据库 |
+| `npm run db:generate` | 生成 Prisma Client |
+| `npm run db:migrate` | 运行 Prisma 迁移 |
+| `npm run db:reset` | 重置数据库 |
+
+### Docker 部署
+
+FluxBT 支持两种 Docker 部署方式：直接使用预构建镜像快速启动，或自行构建镜像。
+
+#### 方式 A：使用预构建镜像（推荐）
+
+无需构建，只需创建 `docker-compose.yml` 并运行：
+
+```yaml
+services:
+  app:
+    image: mikuxice/fluxbt:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./db:/app/db
+    restart: unless-stopped
+```
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+更新到最新版本：
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+#### 方式 B：自行构建镜像
+
+如果你需要自定义构建或推送到自己的镜像仓库：
+
+```bash
+docker login
+docker build -t <your-dockerhub-username>/fluxbt:latest .
+docker push <your-dockerhub-username>/fluxbt:latest
+```
+
+然后将 `docker-compose.yml` 中的 `image` 字段改为你自己的镜像名称，按方式 A 启动服务即可。
+
+#### 首次启动行为
+
+首次启动时，容器会自动：
+
+- 在 `./db/custom.db` 下创建或复用 SQLite 数据库
+- 在 `./db/nextauth-secret` 下生成并持久化 `NEXTAUTH_SECRET`
+- 在启动应用前自动运行 `prisma db push`
+
+#### 可选的环境变量覆盖
+
+Docker 镜像默认无需额外环境变量即可启动。如果后续需要通过 HTTPS 或反向代理访问，可以在 Compose 服务中添加 `NEXTAUTH_URL` 来指定固定的外部 URL。
+
+### 界面概览
+
+项目当前主要包含以下界面能力：
+
+- **侧边栏导航**：快速访问仪表盘、传输和服务器页面
+- **统计卡片**：展示下载/上传速度、分享率和活动种子数
+- **世界地图**：基于地理位置的 Peer 上传分布可视化
+- **传输列表**：支持按状态、Tracker、标签和进度查看任务
+- **移动优先设计**：提供可折叠侧边栏和响应式布局
 
 ---
 
 <a name="english"></a>
 
 ## English
-
-### Overview
-
-FluxBT is a modern BitTorrent transfer manager web application built with Next.js 16. It provides a clean, responsive interface for monitoring and managing torrent transfers across multiple servers. The application features user authentication, real-time statistics, transfer management, and multi-server support with native qBittorrent and Transmission integration.
 
 ### Features
 
@@ -147,19 +355,11 @@ fluxbt/
 
 ### Docker Deployment
 
-You can deploy FluxBT as a prebuilt Docker image and run it with a single-service Docker Compose setup.
+You can deploy FluxBT with Docker in two ways: use the pre-built image for a quick start, or build your own.
 
-#### 1. Build and push the image to Docker Hub
+#### Option A: Use the pre-built image (recommended)
 
-```bash
-docker login
-docker build -t mikuxice/fluxbt:latest .
-docker push mikuxice/fluxbt:latest
-```
-
-#### 2. Configure `docker-compose.yml`
-
-Update the image name in `docker-compose.yml`:
+No build required — just create a `docker-compose.yml` and run:
 
 ```yaml
 services:
@@ -172,27 +372,37 @@ services:
     restart: unless-stopped
 ```
 
-#### 3. Start the service
+```bash
+docker compose pull
+docker compose up -d
+```
+
+To update to the latest version:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-On first boot the container will:
+#### Option B: Build your own image
+
+If you want to customize the build or push to your own registry:
+
+```bash
+docker login
+docker build -t <your-dockerhub-username>/fluxbt:latest .
+docker push <your-dockerhub-username>/fluxbt:latest
+```
+
+Then update the `image` field in `docker-compose.yml` to your own image name and start the service as shown in Option A.
+
+#### First boot behavior
+
+On first boot the container will automatically:
 
 - create or reuse the SQLite database under `./db/custom.db`
 - generate and persist `NEXTAUTH_SECRET` under `./db/nextauth-secret`
-- run `prisma db push` automatically before starting the app
-
-#### 4. Update the service
-
-```bash
-docker build -t mikuxice/fluxbt:latest .
-docker push mikuxice/fluxbt:latest
-docker compose pull
-docker compose up -d
-```
+- run `prisma db push` before starting the app
 
 #### Optional environment overrides
 
@@ -207,159 +417,6 @@ The application includes:
 - **World Map**: Geographic visualization of peer upload distribution
 - **Transfer List**: Sortable columns with status, tracker, tags, progress, and actions
 - **Mobile-First Design**: Collapsible sidebar and responsive layouts
-
----
-
-<a name="中文"></a>
-
-## 中文
-
-### 项目简介
-
-FluxBT 是一个基于 Next.js 16 构建的现代化 BitTorrent 传输管理 Web 应用。它提供了简洁、响应式的界面，用于监控和管理多个服务器上的种子传输。项目集成了用户认证、实时统计、传输管理和多服务器支持，原生适配 qBittorrent 和 Transmission。
-
-### 功能特性
-
-- **用户认证**：基于 NextAuth 的安全登录和注册系统，使用 bcrypt 密码哈希
-- **仪表盘**：实时展示下载/上传速度、活动种子数量和服务器状态，提供图表和世界地图可视化
-- **传输管理**：提供完整的种子列表、状态追踪、进度条、批量操作和单个种子控制（暂停、恢复、删除）
-- **多服务器支持**：可以在同一个界面中连接和管理多个 BitTorrent 服务器
-- **下载器集成**：原生适配 qBittorrent 和 Transmission，支持每日上传快照和 Peer/Tracker 分析
-- **响应式设计**：对桌面端、平板端和移动端都做了适配
-- **主题支持**：支持亮色、暗色和系统主题，并支持自定义背景图片
-- **国际化**：内置中英文双语支持
-- **实时更新体验**：通过动画和视觉反馈增强状态变化的可读性
-- **Toast 通知**：基于 Radix UI 的非侵入式状态通知
-
-### 技术栈
-
-| 类别 | 技术 |
-|------|------|
-| 框架 | Next.js 16 (App Router) |
-| 语言 | TypeScript |
-| 样式 | Tailwind CSS 4 |
-| UI 组件 | shadcn/ui, Radix UI |
-| 认证 | NextAuth, bcryptjs |
-| 状态管理 | React Context |
-| 动画 | Framer Motion |
-| 图表 | Custom SVG |
-| 地图 | react-simple-maps |
-| 图标 | Lucide React |
-| 数据库 | SQLite via Prisma ORM |
-| 校验 | Zod |
-| 测试 | Vitest |
-| 图片处理 | Sharp |
-| 包管理器 | npm |
-
-### 项目结构
-
-```text
-fluxbt/
-├── src/
-│   ├── app/                       # Next.js App Router 页面
-│   │   ├── layout.tsx             # 根布局与 providers
-│   │   ├── page.tsx               # 主应用页面
-│   │   ├── globals.css            # 全局样式
-│   │   ├── login/                 # 登录页面
-│   │   ├── register/              # 注册页面
-│   │   └── api/                   # API 路由
-│   │       ├── auth/              #   NextAuth 和注册接口
-│   │       ├── servers/           #   服务器 CRUD 与种子操作
-│   │       ├── app/               #   应用状态接口
-│   │       └── user/              #   用户设置（时区等）
-│   ├── components/
-│   │   ├── ui/                    # shadcn/ui 基础组件
-│   │   ├── app/                   # 应用级包裹组件
-│   │   ├── auth/                  # 认证相关组件
-│   │   ├── layout/                # 布局组件（侧边栏、顶栏）
-│   │   ├── dashboard/             # 仪表盘页面组件
-│   │   ├── transfers/             # 传输管理组件
-│   │   ├── servers/               # 服务器管理组件
-│   │   ├── settings/              # 设置菜单组件
-│   │   ├── theme/                 # 主题提供者
-│   │   └── background/            # 背景图片组件
-│   ├── contexts/                  # React 上下文（国际化、背景）
-│   ├── data/                      # 静态数据（世界国家 GeoJSON）
-│   ├── hooks/                     # 自定义 React Hooks
-│   ├── lib/                       # 核心逻辑与工具函数
-│   │   ├── auth/                  #   认证配置、会话、路由
-│   │   ├── downloaders/           #   下载器适配接口及实现
-│   │   ├── qbittorrent/           #   qBittorrent API 客户端与映射
-│   │   ├── transmission/          #   Transmission RPC 客户端与映射
-│   │   ├── servers/               #   服务器管理逻辑与 Schema
-│   │   └── users/                 #   用户数据存取
-│   ├── messages/                  # 国际化翻译文件（en、zh）
-│   └── types/                     # TypeScript 类型声明文件
-├── prisma/                        # Prisma 数据模型（SQLite）
-├── public/                        # 静态资源
-├── scripts/                       # 运行时和构建辅助脚本
-└── docker-compose.yml             # Docker Compose 部署配置
-```
-
-### 快速开始
-
-#### 环境要求
-
-- Node.js 18+（含 npm）
-- npm 10+
-
-#### 安装步骤
-
-1. **克隆仓库**
-   ```bash
-   git clone <repository-url>
-   cd fluxbt
-   ```
-
-2. **安装依赖**
-   ```bash
-   npm install
-   ```
-
-3. **创建环境变量**
-   ```bash
-   cp .env.example .env
-   ```
-   然后编辑 `.env`，替换其中的占位密钥：
-   - `NEXTAUTH_SECRET` — 用于签名会话的随机字符串
-   - `SERVER_CREDENTIALS_SECRET` — 用于加密存储的服务器密码的随机字符串
-
-4. **初始化数据库**
-   ```bash
-   npm run db:push
-   ```
-
-5. **启动开发服务器**
-   ```bash
-   npm run dev
-   ```
-
-6. **打开浏览器**
-   访问 `http://localhost:3000`
-
-### 可用脚本
-
-| 命令 | 说明 |
-|------|------|
-| `npm run dev` | 启动开发服务器 |
-| `npm run build` | 构建生产版本 |
-| `npm run start` | 启动生产服务器 |
-| `npm run lint` | 运行 ESLint 检查 |
-| `npm run test` | 运行 Vitest 测试 |
-| `npm run db:push` | 将 Prisma 模型同步到数据库 |
-| `npm run db:generate` | 生成 Prisma Client |
-| `npm run db:migrate` | 运行 Prisma 迁移 |
-| `npm run db:reset` | 重置数据库 |
-
-### 界面概览
-
-项目当前主要包含以下界面能力：
-
-- **侧边栏导航**：快速访问仪表盘、传输和服务器页面
-- **统计卡片**：展示下载/上传速度、分享率和活动种子数
-- **世界地图**：基于地理位置的 Peer 上传分布可视化
-- **传输列表**：支持按状态、Tracker、标签和进度查看任务
-- **移动优先设计**：提供可折叠侧边栏和响应式布局
 
 ---
 

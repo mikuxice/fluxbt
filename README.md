@@ -29,6 +29,33 @@ FluxBT is a modern BitTorrent transfer manager web application built with Next.j
 - **实时更新体验**：通过动画和视觉反馈增强状态变化的可读性
 - **Toast 通知**：基于 Radix UI 的非侵入式状态通知
 
+### 快速部署
+
+`docker-compose.yml`：
+
+```yaml
+services:
+  app:
+    image: mikuxice/fluxbt:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./db:/app/db
+    restart: unless-stopped
+```
+
+打开浏览器访问 `http://localhost:3000` 即可使用。首次启动时容器会自动初始化数据库和密钥，无需任何额外配置。
+
+> 更多部署选项（自行构建镜像、环境变量覆盖等）请参阅下方 [Docker 部署详情](#docker-部署详情)。
+
+### 界面概览
+
+- **侧边栏导航**：快速访问仪表盘、传输和服务器页面
+- **统计卡片**：展示下载/上传速度、分享率和活动种子数
+- **世界地图**：基于地理位置的 Peer 上传分布可视化
+- **传输列表**：支持按状态、Tracker、标签和进度查看任务
+- **移动优先设计**：提供可折叠侧边栏和响应式布局
+
 ### 技术栈
 
 | 类别 | 技术 |
@@ -94,7 +121,7 @@ fluxbt/
 └── docker-compose.yml             # Docker Compose 部署配置
 ```
 
-### 快速开始
+### 本地开发
 
 #### 环境要求
 
@@ -149,38 +176,11 @@ fluxbt/
 | `npm run db:migrate` | 运行 Prisma 迁移 |
 | `npm run db:reset` | 重置数据库 |
 
-### Docker 部署
+<a name="docker-部署详情"></a>
 
-FluxBT 支持两种 Docker 部署方式：直接使用预构建镜像快速启动，或自行构建镜像。
+### Docker 部署详情
 
-#### 方式 A：使用预构建镜像（推荐）
-
-无需构建，只需创建 `docker-compose.yml` 并运行：
-
-```yaml
-services:
-  app:
-    image: mikuxice/fluxbt:latest
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./db:/app/db
-    restart: unless-stopped
-```
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-更新到最新版本：
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-#### 方式 B：自行构建镜像
+#### 自行构建镜像
 
 如果你需要自定义构建或推送到自己的镜像仓库：
 
@@ -190,7 +190,14 @@ docker build -t <your-dockerhub-username>/fluxbt:latest .
 docker push <your-dockerhub-username>/fluxbt:latest
 ```
 
-然后将 `docker-compose.yml` 中的 `image` 字段改为你自己的镜像名称，按方式 A 启动服务即可。
+然后将 `docker-compose.yml` 中的 `image` 字段改为你自己的镜像名称，按快速部署中的方式启动即可。
+
+#### 更新版本
+
+```bash
+docker compose pull
+docker compose up -d
+```
 
 #### 首次启动行为
 
@@ -203,16 +210,6 @@ docker push <your-dockerhub-username>/fluxbt:latest
 #### 可选的环境变量覆盖
 
 Docker 镜像默认无需额外环境变量即可启动。如果后续需要通过 HTTPS 或反向代理访问，可以在 Compose 服务中添加 `NEXTAUTH_URL` 来指定固定的外部 URL。
-
-### 界面概览
-
-项目当前主要包含以下界面能力：
-
-- **侧边栏导航**：快速访问仪表盘、传输和服务器页面
-- **统计卡片**：展示下载/上传速度、分享率和活动种子数
-- **世界地图**：基于地理位置的 Peer 上传分布可视化
-- **传输列表**：支持按状态、Tracker、标签和进度查看任务
-- **移动优先设计**：提供可折叠侧边栏和响应式布局
 
 ---
 
@@ -232,6 +229,35 @@ Docker 镜像默认无需额外环境变量即可启动。如果后续需要通�
 - **Internationalization**: Built-in support for English and Chinese
 - **Real-time Updates**: Live progress tracking with animated visual feedback
 - **Toast Notifications**: Non-intrusive status notifications via Radix UI Toast
+
+### Quick Deploy
+
+`docker-compose.yml`:
+
+```yaml
+services:
+  app:
+    image: mikuxice/fluxbt:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./db:/app/db
+    restart: unless-stopped
+```
+
+Open `http://localhost:3000` in your browser. On first boot the container automatically initializes the database and secrets — no extra configuration needed.
+
+> For more deployment options (building your own image, environment overrides, etc.), see [Docker Deployment Details](#docker-deployment-details) below.
+
+### Screenshots
+
+The application includes:
+
+- **Sidebar Navigation**: Quick access to Dashboard, Transfers, and Servers
+- **Statistics Cards**: Download/upload speeds, ratio, and active torrents
+- **World Map**: Geographic visualization of peer upload distribution
+- **Transfer List**: Sortable columns with status, tracker, tags, progress, and actions
+- **Mobile-First Design**: Collapsible sidebar and responsive layouts
 
 ### Tech Stack
 
@@ -298,7 +324,7 @@ fluxbt/
 └── docker-compose.yml             # Docker Compose for deployment
 ```
 
-### Getting Started
+### Local Development
 
 #### Prerequisites
 
@@ -353,38 +379,11 @@ fluxbt/
 | `npm run db:migrate` | Run Prisma migrations |
 | `npm run db:reset` | Reset the database |
 
-### Docker Deployment
+<a name="docker-deployment-details"></a>
 
-You can deploy FluxBT with Docker in two ways: use the pre-built image for a quick start, or build your own.
+### Docker Deployment Details
 
-#### Option A: Use the pre-built image (recommended)
-
-No build required — just create a `docker-compose.yml` and run:
-
-```yaml
-services:
-  app:
-    image: mikuxice/fluxbt:latest
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./db:/app/db
-    restart: unless-stopped
-```
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-To update to the latest version:
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-#### Option B: Build your own image
+#### Build your own image
 
 If you want to customize the build or push to your own registry:
 
@@ -394,7 +393,14 @@ docker build -t <your-dockerhub-username>/fluxbt:latest .
 docker push <your-dockerhub-username>/fluxbt:latest
 ```
 
-Then update the `image` field in `docker-compose.yml` to your own image name and start the service as shown in Option A.
+Then update the `image` field in `docker-compose.yml` to your own image name and start the service as shown in Quick Deploy.
+
+#### Update
+
+```bash
+docker compose pull
+docker compose up -d
+```
 
 #### First boot behavior
 
@@ -407,16 +413,6 @@ On first boot the container will automatically:
 #### Optional environment overrides
 
 The Docker image is designed to boot without extra environment variables. If you later place the app behind HTTPS or a reverse proxy, you can optionally add `NEXTAUTH_URL` to the compose service for a fixed external URL.
-
-### Screenshots
-
-The application includes:
-
-- **Sidebar Navigation**: Quick access to Dashboard, Transfers, and Servers
-- **Statistics Cards**: Download/upload speeds, ratio, and active torrents
-- **World Map**: Geographic visualization of peer upload distribution
-- **Transfer List**: Sortable columns with status, tracker, tags, progress, and actions
-- **Mobile-First Design**: Collapsible sidebar and responsive layouts
 
 ---
 

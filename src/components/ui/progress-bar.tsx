@@ -30,7 +30,7 @@ export function ProgressBar({
       )}>
         <div
           className={cn(
-            'absolute inset-y-0 left-0 rounded-full transition-all duration-500 ease-out',
+            'absolute inset-y-0 left-0 overflow-hidden rounded-full transition-all duration-500 ease-out',
             getProgressColor(status, progress),
             status === 'downloading' && 'animate-progress-pulse progress-shimmer'
           )}

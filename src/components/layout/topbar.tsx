@@ -4,26 +4,17 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import {
   ArrowDown,
   ArrowUp,
   Plus,
-  Search,
   Menu,
   ChevronDown,
 } from 'lucide-react';
 import { formatSpeed } from '@/lib/formatters';
 import { SettingsMenu } from '@/components/settings/settings-menu';
-import { StatusFilter, type Category, type Tag } from '@/lib/types';
+import { type Category, type Tag } from '@/lib/types';
 import { AddTorrentDialog, type AddTorrentSubmission } from '@/components/transfers/add-torrent-dialog';
 import { useBackground } from '@/contexts/background-context';
 import { getSurfaceBackgroundStyle } from '@/lib/surface-opacity';
@@ -155,22 +146,7 @@ interface TopbarProps {
   downloadSpeed?: number;
   uploadSpeed?: number;
   showSpeeds?: boolean;
-  
-  // Filters (optional - for Transfers view)
-  showFilters?: boolean;
-  searchQuery?: string;
-  onSearchChange?: (query: string) => void;
-  selectedCategory?: string;
-  onCategoryChange?: (category: string) => void;
-  selectedTag?: string;
-  onTagChange?: (tag: string) => void;
-  categories?: { id: string; name: string }[];
-  tags?: { id: string; name: string }[];
-  
-  // Status filter
-  activeFilter?: StatusFilter;
-  onFilterChange?: (filter: StatusFilter) => void;
-  
+
   // Actions
   showAddButton?: boolean;
   currentUser?: SessionUserIdentity;
@@ -186,17 +162,6 @@ export function Topbar({
   downloadSpeed = 0,
   uploadSpeed = 0,
   showSpeeds = true,
-  showFilters = false,
-  searchQuery = '',
-  onSearchChange,
-  selectedCategory = 'all',
-  onCategoryChange,
-  selectedTag = 'all',
-  onTagChange,
-  categories = [],
-  tags = [],
-  activeFilter: _activeFilter,
-  onFilterChange: _onFilterChange,
   showAddButton = true,
   currentUser,
   addTorrentCategories = [],
@@ -212,7 +177,6 @@ export function Topbar({
   const chipSurfaceStyle = getSurfaceBackgroundStyle('background', useSurfaceOpacity);
   const userDisplayName = getSessionUserDisplayName(currentUser ?? {});
   const userInitial = getSessionUserInitial(currentUser ?? {});
-  const surfaceBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
   const chipBorderClass = backgroundImage ? 'border-white/15' : 'border-border/70';
   const headerBorderClass = backgroundImage ? 'border-white/10' : 'border-border';
 
@@ -237,80 +201,6 @@ export function Topbar({
           </Badge>
         )}
       </div>
-
-      {/* Center Section - Search & Filters (only for Transfers) */}
-      {showFilters && (
-        <div className="flex items-center gap-3 flex-1 max-w-2xl mx-4">
-          {/* Search - Hidden on tablet */}
-          <div className="relative flex-1 max-w-xs hidden md:block">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-              placeholder={t('transfers.searchPlaceholder')}
-              value={searchQuery}
-              onChange={(e) => onSearchChange?.(e.target.value)}
-              className={cn(
-                'h-8 pl-8 text-sm',
-                surfaceBorderClass,
-                backgroundImage
-                  ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl'
-                  : 'bg-background',
-              )}
-              style={chipSurfaceStyle}
-            />
-          </div>
-
-          {/* Category Select - Hidden on small tablet */}
-          {supportsTorrentMetadata && (
-            <>
-              <Select value={selectedCategory} onValueChange={(v) => onCategoryChange?.(v)}>
-                <SelectTrigger
-                  className={cn(
-                    'h-8 w-28 lg:w-32 text-sm hidden sm:flex',
-                    surfaceBorderClass,
-                    backgroundImage
-                      ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl'
-                      : 'bg-background',
-                  )}
-                  style={chipSurfaceStyle}
-                >
-                  <SelectValue placeholder={t('transfers.category')} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t('transfers.allCategories')}</SelectItem>
-                  {categories.map((cat) => (
-                    <SelectItem key={cat.id} value={cat.id}>
-                      {cat.id === '__none__' ? t('addTorrent.noCategory') : cat.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <Select value={selectedTag} onValueChange={(v) => onTagChange?.(v)}>
-                <SelectTrigger
-                  className={cn(
-                    'h-8 w-24 lg:w-28 text-sm hidden lg:flex',
-                    surfaceBorderClass,
-                    backgroundImage
-                      ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl'
-                      : 'bg-background',
-                  )}
-                  style={chipSurfaceStyle}
-                >
-                  <SelectValue placeholder={t('transfers.tags')} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t('transfers.allTags')}</SelectItem>
-                  {tags.map((tag) => (
-                    <SelectItem key={tag.id} value={tag.id}>
-                      {tag.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </>
-          )}
-        </div>
-      )}
 
       {/* Right Section - Speed Stats & Actions */}
       <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">

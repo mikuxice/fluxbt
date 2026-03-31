@@ -2,6 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { Topbar } from '@/components/layout/topbar';
+import { TransferFilters } from '@/components/transfers/transfer-filters';
 import { TransferList } from '@/components/transfers/transfer-list';
 import { DetailsPanel } from '@/components/transfers/details-panel';
 import { MobileDetailsSheet } from '@/components/transfers/mobile-details-sheet';
@@ -64,7 +65,7 @@ export function TransfersPage({
   selectedServerId,
   selectedServerType,
   activeFilter,
-  onFilterChange,
+  onFilterChange: _onFilterChange,
   isMobile = false,
   isTablet = false,
   currentUser,
@@ -306,20 +307,8 @@ export function TransfersPage({
       {!isMobile && (
         <Topbar
           title={t('transfers.title')}
-          totalCount={filteredTorrents.length}
           downloadSpeed={torrents.reduce((sum, torrent) => sum + torrent.downloadSpeed, 0)}
           uploadSpeed={torrents.reduce((sum, torrent) => sum + torrent.uploadSpeed, 0)}
-          showFilters={true}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
-          selectedTag={selectedTag}
-          onTagChange={setSelectedTag}
-          categories={categories}
-          tags={tags}
-          activeFilter={activeFilter}
-          onFilterChange={onFilterChange}
           currentUser={currentUser}
           addTorrentCategories={categories.filter((category) => category.id !== '__none__')}
           addTorrentTags={tags}
@@ -350,8 +339,9 @@ export function TransfersPage({
           const target = event.target as HTMLElement;
           const isClickOnTorrent = target.closest('[data-torrent-row]');
           const isClickOnDetails = target.closest('[data-details-panel]');
+          const isClickOnTransferFilters = target.closest('[data-transfer-filters]');
 
-          if (!isClickOnTorrent && !isClickOnDetails && selectedTorrentId) {
+          if (!isClickOnTorrent && !isClickOnDetails && !isClickOnTransferFilters && selectedTorrentId) {
             setSelectedTorrentId(null);
             setSelectedTorrentDetails(null);
           }
@@ -366,21 +356,35 @@ export function TransfersPage({
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.15, ease: 'easeInOut' }}
             className={cn(
-              'min-h-0 min-w-0 flex-1 overflow-hidden',
+              'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden',
               backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-background',
             )}
             style={pageSurfaceStyle}
           >
-            <TransferList
-              torrents={filteredTorrents}
-              selectedId={selectedTorrentId}
-              onSelect={handleSelect}
-              isMobile={isMobile}
-              onAction={handleTorrentAction}
-              checkedIds={checkedIds}
-              onToggleCheck={toggleCheck}
-              onToggleAllVisible={toggleAllVisible}
+            <TransferFilters
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              selectedTag={selectedTag}
+              onTagChange={setSelectedTag}
+              categories={categories}
+              tags={tags}
+              supportsTorrentMetadata={supportsTorrentMetadata}
+              resultCount={filteredTorrents.length}
             />
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <TransferList
+                torrents={filteredTorrents}
+                selectedId={selectedTorrentId}
+                onSelect={handleSelect}
+                isMobile={isMobile}
+                onAction={handleTorrentAction}
+                checkedIds={checkedIds}
+                onToggleCheck={toggleCheck}
+                onToggleAllVisible={toggleAllVisible}
+              />
+            </div>
           </motion.div>
         </AnimatePresence>
 

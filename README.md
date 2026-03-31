@@ -420,7 +420,7 @@ The Docker image is designed to boot without extra environment variables. If you
 
 ## License
 
-MIT License
+This project is licensed under the [MIT License](LICENSE).
 
 ## Contributing
 

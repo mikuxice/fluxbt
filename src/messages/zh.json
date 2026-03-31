@@ -104,7 +104,8 @@
     "ul": "上传",
     "eta": "剩余",
     "seeds": "种子",
-    "peers": "用户"
+    "peers": "用户",
+    "addedAt": "添加时间"
   },
   "details": {
     "title": "详情",
@@ -201,16 +202,6 @@
     "allCategories": "全部分类",
     "allTags": "全部标签",
     "add": "添加"
-  },
-  "columns": {
-    "name": "名称",
-    "progress": "进度",
-    "dl": "下载",
-    "ul": "上传",
-    "eta": "剩余",
-    "seeds": "种子",
-    "peers": "用户",
-    "addedAt": "添加时间"
   },
   "time": {
     "unknown": "未知",

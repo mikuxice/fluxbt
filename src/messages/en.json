@@ -104,7 +104,8 @@
     "ul": "UL",
     "eta": "ETA",
     "seeds": "Seeds",
-    "peers": "Peers"
+    "peers": "Peers",
+    "addedAt": "Added"
   },
   "details": {
     "title": "Details",
@@ -201,16 +202,6 @@
     "allCategories": "All Categories",
     "allTags": "All Tags",
     "add": "Add"
-  },
-  "columns": {
-    "name": "Name",
-    "progress": "Progress",
-    "dl": "DL",
-    "ul": "UL",
-    "eta": "ETA",
-    "seeds": "Seeds",
-    "peers": "Peers",
-    "addedAt": "Added"
   },
   "time": {
     "unknown": "Unknown",

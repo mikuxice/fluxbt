@@ -58,6 +58,19 @@ export function formatDate(date: Date): string {
   });
 }
 
+/** Compact added time for transfer table; respects app language. */
+export function formatTorrentAddedAt(date: Date, language: 'en' | 'zh'): string {
+  const locale = language === 'zh' ? 'zh-CN' : 'en-US';
+  return date.toLocaleString(locale, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: language === 'en',
+  });
+}
+
 export function formatServerVersion(version: string): string {
   const normalized = version.trim();
 

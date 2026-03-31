@@ -434,6 +434,15 @@ export function TransferList({
           {renderSortIcon('seeds')}
         </button>
 
+        {/* Added - w-32 lg:w-36 */}
+        <button
+          onClick={() => handleSort('addedAt')}
+          className="w-32 lg:w-36 shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
+        >
+          <span className="truncate">{t('columns.addedAt')}</span>
+          {renderSortIcon('addedAt')}
+        </button>
+
         {/* Actions - w-12 lg:w-20 */}
         <div className="w-12 lg:w-20 shrink-0" />
       </div>

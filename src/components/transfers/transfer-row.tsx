@@ -4,7 +4,7 @@ import { memo, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/contexts/i18n-context';
 import { Torrent } from '@/lib/types';
-import { formatBytes, formatSpeedShort, formatETA } from '@/lib/formatters';
+import { formatBytes, formatSpeedShort, formatETA, formatTorrentAddedAt } from '@/lib/formatters';
 import { getTrackerHostLabel } from '@/lib/trackers';
 import { getCategoryBadgeLabel } from '@/components/transfers/category-badge';
 import { StatusBadge } from '@/components/ui/status-badge';
@@ -168,7 +168,7 @@ export const TransferRow = memo(function TransferRow({
   isChecked,
   onToggleCheck,
 }: TransferRowProps) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const categoryBadgeLabel = getCategoryBadgeLabel(torrent.category);
   const handleRowClick = useCallback(() => {
     onSelect(torrent.id);
@@ -307,6 +307,16 @@ export const TransferRow = memo(function TransferRow({
       <div className="w-24 shrink-0 hidden lg:block">
         <span className="text-xs font-mono text-muted-foreground">
           {torrent.seeds}/{torrent.peers}
+        </span>
+      </div>
+
+      {/* Added Column - w-32 lg:w-36 */}
+      <div className="w-32 lg:w-36 shrink-0 min-w-0">
+        <span
+          className="text-xs font-mono text-muted-foreground tabular-nums block truncate"
+          title={formatTorrentAddedAt(torrent.addedAt, language)}
+        >
+          {formatTorrentAddedAt(torrent.addedAt, language)}
         </span>
       </div>
 

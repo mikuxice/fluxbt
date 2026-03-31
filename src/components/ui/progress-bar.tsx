@@ -1,6 +1,5 @@
 'use client';
 
-import { Progress } from '@/components/ui/progress';
 import { TorrentStatus } from '@/lib/types';
 import { getProgressColor } from '@/lib/torrent-status';
 import { cn } from '@/lib/utils';

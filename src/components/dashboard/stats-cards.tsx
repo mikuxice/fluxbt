@@ -49,20 +49,20 @@ function StatCard({
       'relative overflow-hidden rounded-xl border',
       isMobile ? 'p-3' : 'p-4',
       cardBorderClass,
-      hasBackground ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+      hasBackground ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
       'transition-all duration-200 hover:border-primary/20',
       'card-highlight group'
     )}
     style={cardSurfaceStyle}>
       <div className="flex items-center gap-2.5 sm:gap-3">
         <div className={cn(
-          'rounded-xl flex-shrink-0',
+          'rounded-xl shrink-0',
           isMobile ? 'p-2' : 'p-2.5',
           iconBgColor
         )}>
           <Icon className={cn(isMobile ? 'w-4 h-4' : 'w-5 h-5', iconColor)} />
         </div>
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <p className={cn(
             'font-semibold text-muted-foreground/70 uppercase tracking-widest whitespace-nowrap',
             isMobile ? 'text-[9px]' : 'text-[10px]'
@@ -166,8 +166,6 @@ interface AllTimeStatsProps {
 export function AllTimeStats({ stats, isMobile = false }: AllTimeStatsProps) {
   const { t } = useI18n();
   const { backgroundImage } = useBackground();
-  const cardBorderClass = backgroundImage ? 'border-white/15' : 'border-border';
-  const cardSurfaceStyle = getSurfaceBackgroundStyle('card', Boolean(backgroundImage));
 
   const cards = [
     {

@@ -16,7 +16,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from '@/components/ui/sheet';
 import {
   Server,
@@ -28,8 +27,6 @@ import {
   ChevronDown,
   ChevronRight,
   List,
-  Menu,
-  X,
   Plus,
   Pencil,
 } from 'lucide-react';
@@ -161,9 +158,9 @@ function SidebarContent({
     <>
       <aside 
         className={cn(
-          'flex-shrink-0 border-r flex flex-col h-full',
+          'shrink-0 border-r flex flex-col h-full',
           sidebarBorderClass,
-          backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-sidebar',
+          backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-sidebar',
           'transition-all duration-200 ease-in-out',
           isCollapsed ? 'w-16' : 'w-56'
         )}
@@ -176,7 +173,7 @@ function SidebarContent({
           isCollapsed ? 'justify-center' : ''
         )}>
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 overflow-hidden flex-shrink-0">
+            <div className="w-8 h-8 overflow-hidden shrink-0">
               <Image
                 src="/logo.svg"
                 alt="FluxBT logo"
@@ -209,7 +206,7 @@ function SidebarContent({
               className={cn(
                 'w-full px-3 py-2.5 rounded-lg border text-left',
                 'transition-all duration-200',
-                backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+                backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
                 selectedServer.status === 'online'
                   ? 'border-emerald-500/30 hover:border-emerald-500/50'
                   : 'border-red-500/30 hover:border-red-500/50',
@@ -219,7 +216,7 @@ function SidebarContent({
             >
               <div className="flex items-center gap-2 mb-1">
                 <div className={cn(
-                  'w-2 h-2 rounded-full flex-shrink-0',
+                  'w-2 h-2 rounded-full shrink-0',
                   selectedServer.status === 'online'
                     ? 'bg-emerald-500 status-dot-active'
                     : 'bg-red-500'
@@ -228,7 +225,7 @@ function SidebarContent({
                   {selectedServer.name}
                 </span>
                 <ChevronDown className={cn(
-                  'w-3.5 h-3.5 text-muted-foreground ml-auto transition-transform duration-200 flex-shrink-0',
+                  'w-3.5 h-3.5 text-muted-foreground ml-auto transition-transform duration-200 shrink-0',
                   serverDropdownOpen && 'rotate-180'
                 )} />
               </div>
@@ -246,7 +243,7 @@ function SidebarContent({
               onClick={handleAddServer}
               className={cn(
                 'w-full px-3 py-3 rounded-lg border-2 text-left text-sm font-medium text-card-foreground',
-                backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+                backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
                 'border-dashed border-primary/40 hover:border-primary/60 transition-colors',
               )}
               style={cardSurfaceStyle}
@@ -269,7 +266,7 @@ function SidebarContent({
                 className={cn(
                     'mt-2 border rounded-lg',
                     panelBorderClass,
-                    backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+                    backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
                   )}
                   style={cardSurfaceStyle}
                 >
@@ -287,7 +284,7 @@ function SidebarContent({
                       >
                         <span
                           className={cn(
-                            'w-2 h-2 rounded-full flex-shrink-0',
+                            'w-2 h-2 rounded-full shrink-0',
                             server.status === 'online' ? 'bg-emerald-500' : 'bg-red-500'
                           )}
                         />
@@ -351,7 +348,7 @@ function SidebarContent({
               {isDashboard && !isCollapsed && (
                 <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-primary" />
               )}
-              <LayoutDashboard className={cn('w-4 h-4 flex-shrink-0', isDashboard && 'text-primary')} />
+              <LayoutDashboard className={cn('w-4 h-4 shrink-0', isDashboard && 'text-primary')} />
               {!isCollapsed && <span>{t('navigation.dashboard')}</span>}
             </Button>
           </div>
@@ -382,11 +379,11 @@ function SidebarContent({
                 <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-primary" />
               )}
               <div className={cn('flex items-center', isCollapsed ? '' : 'gap-2.5')}>
-                <List className={cn('w-4 h-4 flex-shrink-0', activeFilter === 'all' ? 'text-primary' : 'text-muted-foreground')} />
+                <List className={cn('w-4 h-4 shrink-0', activeFilter === 'all' ? 'text-primary' : 'text-muted-foreground')} />
                 {!isCollapsed && <span>{t('status.all')}</span>}
               </div>
               {!isCollapsed && (
-                <Badge variant="secondary" className="h-5 min-w-[1.5rem] justify-center px-1.5 text-[10px] font-semibold flex-shrink-0">
+                <Badge variant="secondary" className="h-5 min-w-6 justify-center px-1.5 text-[10px] font-semibold shrink-0">
                   {getCount('all')}
                 </Badge>
               )}
@@ -415,11 +412,11 @@ function SidebarContent({
                     <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-primary" />
                   )}
                   <div className={cn('flex items-center', isCollapsed ? '' : 'gap-2.5')}>
-                    <Icon className={cn('w-4 h-4 flex-shrink-0', statusColors[status])} />
+                    <Icon className={cn('w-4 h-4 shrink-0', statusColors[status])} />
                     {!isCollapsed && <span>{t(`status.${status}`)}</span>}
                   </div>
                   {!isCollapsed && (
-                    <Badge variant="secondary" className="h-5 min-w-[1.5rem] justify-center px-1.5 text-[10px] font-semibold flex-shrink-0">
+                    <Badge variant="secondary" className="h-5 min-w-6 justify-center px-1.5 text-[10px] font-semibold shrink-0">
                       {count}
                     </Badge>
                   )}
@@ -477,7 +474,7 @@ export function MobileSidebar({
         className={cn(
           'p-0 w-56',
           sidebarBorderClass,
-          backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-sidebar',
+          backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-sidebar',
         )}
         style={sidebarSurfaceStyle}
       >

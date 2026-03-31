@@ -367,7 +367,7 @@ export function TransfersPage({
             transition={{ duration: 0.15, ease: 'easeInOut' }}
             className={cn(
               'min-h-0 min-w-0 flex-1 overflow-hidden',
-              backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-background',
+              backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-background',
             )}
             style={pageSurfaceStyle}
           >
@@ -388,7 +388,7 @@ export function TransfersPage({
           <div
             data-details-panel
             className={cn(
-              'min-h-0 flex-shrink-0 overflow-hidden',
+              'min-h-0 shrink-0 overflow-hidden',
               isTablet ? 'w-72' : 'w-80 lg:w-96',
             )}
           >

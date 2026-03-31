@@ -63,13 +63,13 @@ export const MobileTransferRow = memo(function MobileTransferRow({
       {/* Header */}
       <div className="flex items-start gap-2 mb-2">
         {onToggleCheck && (
-          <div className="flex-shrink-0 pt-0.5" onClick={handleCheckboxClick}>
+          <div className="shrink-0 pt-0.5" onClick={handleCheckboxClick}>
             <Checkbox checked={isChecked} />
           </div>
         )}
         <div
           className={cn(
-            'w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0',
+            'w-1.5 h-1.5 rounded-full mt-1.5 shrink-0',
             torrent.status === 'downloading' && 'bg-blue-500',
             torrent.status === 'seeding' && 'bg-emerald-500',
             torrent.status === 'paused' && 'bg-slate-500',
@@ -81,7 +81,7 @@ export const MobileTransferRow = memo(function MobileTransferRow({
             <h3 className="text-xs font-medium text-foreground line-clamp-2 leading-tight flex-1">
               {torrent.name}
             </h3>
-            <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5" />
+            <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
           </div>
           <div className="flex items-center justify-between gap-1">
             <div className="flex items-center gap-1 flex-wrap">
@@ -102,7 +102,7 @@ export const MobileTransferRow = memo(function MobileTransferRow({
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-muted-foreground flex-shrink-0">
+            <span className="text-[10px] text-muted-foreground shrink-0">
               {formatBytes(torrent.size)}
             </span>
           </div>
@@ -204,7 +204,7 @@ export const TransferRow = memo(function TransferRow({
       )}
 
       {/* Status Indicator - w-1 */}
-      <div className="w-1 flex-shrink-0">
+      <div className="w-1 shrink-0">
         <div
           className={cn(
             'w-1 h-10 rounded-full transition-colors',
@@ -241,14 +241,14 @@ export const TransferRow = memo(function TransferRow({
       </div>
 
       {/* Size Column - w-20 */}
-      <div className="w-20 flex-shrink-0">
+      <div className="w-20 shrink-0">
         <span className="text-xs font-mono text-muted-foreground">
           {formatBytes(torrent.size)}
         </span>
       </div>
 
       {/* Progress Column - w-28 lg:w-32 */}
-      <div className="w-28 lg:w-32 flex-shrink-0 flex flex-col gap-1">
+      <div className="w-28 lg:w-32 shrink-0 flex flex-col gap-1">
         <span className="text-xs text-muted-foreground font-mono">
           {torrent.progress}%
         </span>
@@ -256,15 +256,15 @@ export const TransferRow = memo(function TransferRow({
       </div>
 
       {/* Status Column - w-20 lg:w-24 */}
-      <div className="w-20 lg:w-24 flex-shrink-0">
+      <div className="w-20 lg:w-24 shrink-0">
         <StatusBadge status={torrent.status} size="sm" />
       </div>
 
       {/* Download Speed Column - w-20 lg:w-24 */}
-      <div className="w-20 lg:w-24 flex-shrink-0">
+      <div className="w-20 lg:w-24 shrink-0">
         {torrent.downloadSpeed > 0 ? (
           <div className="flex items-center gap-1 text-xs text-blue-500 font-mono tabular-nums">
-            <ArrowDown className="w-3 h-3 flex-shrink-0" />
+            <ArrowDown className="w-3 h-3 shrink-0" />
             <span className="font-semibold">{formatSpeedShort(torrent.downloadSpeed)}</span>
           </div>
         ) : (
@@ -273,10 +273,10 @@ export const TransferRow = memo(function TransferRow({
       </div>
 
       {/* Upload Speed Column - w-20 lg:w-24 */}
-      <div className="w-20 lg:w-24 flex-shrink-0">
+      <div className="w-20 lg:w-24 shrink-0">
         {torrent.uploadSpeed > 0 ? (
           <div className="flex items-center gap-1 text-xs text-emerald-500 font-mono tabular-nums">
-            <ArrowUp className="w-3 h-3 flex-shrink-0" />
+            <ArrowUp className="w-3 h-3 shrink-0" />
             <span className="font-semibold">{formatSpeedShort(torrent.uploadSpeed)}</span>
           </div>
         ) : (
@@ -285,7 +285,7 @@ export const TransferRow = memo(function TransferRow({
       </div>
 
       {/* Ratio Column - w-16 */}
-      <div className="w-16 flex-shrink-0">
+      <div className="w-16 shrink-0">
         <span className={cn(
           "text-xs font-mono tabular-nums font-medium",
           torrent.ratio >= 1 ? "text-emerald-500" : "text-muted-foreground/70"
@@ -295,7 +295,7 @@ export const TransferRow = memo(function TransferRow({
       </div>
 
       {/* ETA Column - w-16 lg:w-20 - hidden on tablet */}
-      <div className="w-16 lg:w-20 flex-shrink-0 hidden lg:block">
+      <div className="w-16 lg:w-20 shrink-0 hidden lg:block">
         <span className="text-xs font-mono text-muted-foreground">
           {torrent.progress === 100
             ? t('time.completed')
@@ -304,14 +304,14 @@ export const TransferRow = memo(function TransferRow({
       </div>
 
       {/* Seeds/Peers Column - w-24 - hidden on tablet */}
-      <div className="w-24 flex-shrink-0 hidden lg:block">
+      <div className="w-24 shrink-0 hidden lg:block">
         <span className="text-xs font-mono text-muted-foreground">
           {torrent.seeds}/{torrent.peers}
         </span>
       </div>
 
       {/* Actions Column - w-12 lg:w-20 */}
-      <div className="w-12 lg:w-20 flex-shrink-0 flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="w-12 lg:w-20 shrink-0 flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         {torrent.status === 'paused' || torrent.status === 'error' ? (
           <Button
             variant="ghost"

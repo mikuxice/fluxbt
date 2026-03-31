@@ -81,7 +81,7 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
         'relative overflow-hidden rounded-xl border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+        backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
         'flex flex-col card-highlight',
       )}
       style={cardSurfaceStyle}
@@ -121,7 +121,7 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
                     className={cn(
                       'rounded-lg border px-2.5 py-1.5 text-center shadow-lg',
                       tooltipBorderClass,
-                      backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-popover/95 backdrop-blur-sm',
+                      backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-popover/95 backdrop-blur-sm',
                     )}
                     style={tooltipSurfaceStyle}
                   >
@@ -150,11 +150,11 @@ export function TrackerPieChart({ shares, isMobile = false }: TrackerPieChartPro
             {segments.map((tracker) => (
               <div key={tracker.id} className="flex items-center gap-1.5 group/legend">
                 <div
-                  className="h-2 w-2 flex-shrink-0 rounded-full ring-1 ring-black/5"
+                  className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/5"
                   style={{ backgroundColor: tracker.color }}
                 />
                 <span className="flex-1 truncate text-muted-foreground/70 group-hover/legend:text-foreground transition-colors">{tracker.name}</span>
-                <span className="flex-shrink-0 font-mono text-[10px] font-semibold tabular-nums">
+                <span className="shrink-0 font-mono text-[10px] font-semibold tabular-nums">
                   {(tracker.percentage * 100).toFixed(0)}%
                 </span>
               </div>

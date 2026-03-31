@@ -63,7 +63,7 @@ export function UploadDistributionMap({
         'relative overflow-hidden rounded-xl border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        backgroundImage ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+        backgroundImage ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
         'card-highlight',
       )}
       style={cardSurfaceStyle}

@@ -41,7 +41,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
         'relative overflow-hidden rounded-xl border',
         isMobile ? 'p-3' : 'p-4',
         cardBorderClass,
-        hasBackground ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl' : 'bg-card',
+        hasBackground ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl' : 'bg-card',
         'transition-all duration-200',
         isOnline && onClick && 'cursor-pointer hover:border-primary/20',
         !isOnline && 'opacity-70',
@@ -54,7 +54,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
       <div className="flex items-start justify-between gap-2 mb-2 sm:mb-4">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className={cn(
-            'rounded-xl flex-shrink-0 relative',
+            'rounded-xl shrink-0 relative',
             isMobile ? 'p-1.5' : 'p-2',
             isOnline ? 'bg-emerald-500/10' : 'bg-red-500/10'
           )}>
@@ -85,7 +85,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
           </div>
         </div>
         <span className={cn(
-          'text-muted-foreground/50 font-mono flex-shrink-0',
+          'text-muted-foreground/50 font-mono shrink-0',
           isMobile ? 'text-[10px]' : 'text-[11px]'
         )}>
           {formatServerVersion(server.version)}
@@ -100,7 +100,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
             isMobile ? 'p-1.5' : 'p-2.5',
             'bg-blue-500/8 border border-blue-500/10'
           )}>
-            <div className="p-1 rounded-md bg-blue-500/15 flex-shrink-0">
+            <div className="p-1 rounded-md bg-blue-500/15 shrink-0">
               <ArrowDown className="w-3 h-3 text-blue-500" />
             </div>
             <span className={cn(
@@ -123,7 +123,7 @@ function ServerCard({ server, isSelected, onClick, isMobile, hasBackground = fal
             isMobile ? 'p-1.5' : 'p-2.5',
             'bg-emerald-500/8 border border-emerald-500/10'
           )}>
-            <div className="p-1 rounded-md bg-emerald-500/15 flex-shrink-0">
+            <div className="p-1 rounded-md bg-emerald-500/15 shrink-0">
               <ArrowUp className="w-3 h-3 text-emerald-500" />
             </div>
             <span className={cn(

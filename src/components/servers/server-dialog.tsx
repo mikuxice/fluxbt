@@ -19,8 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { cn } from '@/lib/utils';
-import { Server, Plus, Pencil, Trash2 } from 'lucide-react';
+import { Server, Trash2 } from 'lucide-react';
 
 export type ServerType = 'qbittorrent' | 'transmission';
 

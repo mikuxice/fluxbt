@@ -316,7 +316,7 @@ export function TransferList({
                   transform: `translateY(${mobileOffsetTop}px)`,
                 }}
               >
-                {mobileVisibleTorrents.map((torrent, index) => (
+                {mobileVisibleTorrents.map((torrent) => (
                   <div
                     key={torrent.id}
                     className="px-2 pb-2"
@@ -357,7 +357,7 @@ export function TransferList({
         )}
 
         {/* Status indicator - w-1 */}
-        <div className="w-1 flex-shrink-0" />
+        <div className="w-1 shrink-0" />
         
         {/* Name - flex-1 min-w-[200px] */}
         <button
@@ -371,7 +371,7 @@ export function TransferList({
         {/* Size - w-20 */}
         <button
           onClick={() => handleSort('size')}
-          className="w-20 flex-shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
+          className="w-20 shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
         >
           <span>{t('details.size')}</span>
           {renderSortIcon('size')}
@@ -380,21 +380,21 @@ export function TransferList({
         {/* Progress - w-28 lg:w-32 */}
         <button
           onClick={() => handleSort('progress')}
-          className="w-28 lg:w-32 flex-shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
+          className="w-28 lg:w-32 shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
         >
           <span>{t('columns.progress')}</span>
           {renderSortIcon('progress')}
         </button>
 
         {/* Status - w-20 lg:w-24 */}
-        <div className="w-20 lg:w-24 flex-shrink-0">
+        <div className="w-20 lg:w-24 shrink-0">
           <span>{t('navigation.status')}</span>
         </div>
 
         {/* Download Speed - w-20 lg:w-24 */}
         <button
           onClick={() => handleSort('downloadSpeed')}
-          className="w-20 lg:w-24 flex-shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
+          className="w-20 lg:w-24 shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
         >
           <span className="hidden lg:inline">{t('columns.dl')}</span>
           <span className="lg:hidden">↓</span>
@@ -404,7 +404,7 @@ export function TransferList({
         {/* Upload Speed - w-20 lg:w-24 */}
         <button
           onClick={() => handleSort('uploadSpeed')}
-          className="w-20 lg:w-24 flex-shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
+          className="w-20 lg:w-24 shrink-0 flex items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors"
         >
           <span className="hidden lg:inline">{t('columns.ul')}</span>
           <span className="lg:hidden">↑</span>
@@ -412,14 +412,14 @@ export function TransferList({
         </button>
 
         {/* Ratio - w-16 */}
-        <div className="w-16 flex-shrink-0">
+        <div className="w-16 shrink-0">
           <span>{t('details.ratio')}</span>
         </div>
 
         {/* ETA - w-16 lg:w-20 - hidden on tablet */}
         <button
           onClick={() => handleSort('eta')}
-          className="w-16 lg:w-20 flex-shrink-0 items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors hidden lg:flex"
+          className="w-16 lg:w-20 shrink-0 items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors hidden lg:flex"
         >
           <span>{t('columns.eta')}</span>
           {renderSortIcon('eta')}
@@ -428,14 +428,14 @@ export function TransferList({
         {/* Seeds/Peers - w-24 - hidden on tablet */}
         <button
           onClick={() => handleSort('seeds')}
-          className="w-24 flex-shrink-0 items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors hidden lg:flex"
+          className="w-24 shrink-0 items-center gap-1 justify-start cursor-pointer hover:text-foreground transition-colors hidden lg:flex"
         >
           <span>{t('columns.seeds')}/{t('columns.peers')}</span>
           {renderSortIcon('seeds')}
         </button>
 
         {/* Actions - w-12 lg:w-20 */}
-        <div className="w-12 lg:w-20 flex-shrink-0" />
+        <div className="w-12 lg:w-20 shrink-0" />
       </div>
 
       {/* Table Body */}

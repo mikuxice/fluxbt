@@ -49,7 +49,7 @@ interface MobileTopbarProps {
 
 export function MobileTopbar({
   onMenuClick,
-  title,
+  title: _title,
   downloadSpeed,
   uploadSpeed,
   showAddButton = true,
@@ -59,7 +59,6 @@ export function MobileTopbar({
   supportsTorrentMetadata = true,
   onAddTorrent,
 }: MobileTopbarProps) {
-  const { t } = useI18n();
   const { backgroundImage } = useBackground();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const useSurfaceOpacity = Boolean(backgroundImage);
@@ -120,7 +119,7 @@ export function MobileTopbar({
                   'h-8 w-8 rounded-full border p-0 shadow-xs',
                   surfaceBorderClass,
                   backgroundImage
-                    ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40'
+                    ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl hover:border-primary/40'
                     : 'bg-background/70 hover:bg-background/70',
                 )}
                 style={chipSurfaceStyle}
@@ -196,8 +195,8 @@ export function Topbar({
   onTagChange,
   categories = [],
   tags = [],
-  activeFilter,
-  onFilterChange,
+  activeFilter: _activeFilter,
+  onFilterChange: _onFilterChange,
   showAddButton = true,
   currentUser,
   addTorrentCategories = [],
@@ -253,7 +252,7 @@ export function Topbar({
                 'h-8 pl-8 text-sm',
                 surfaceBorderClass,
                 backgroundImage
-                  ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl'
+                  ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl'
                   : 'bg-background',
               )}
               style={chipSurfaceStyle}
@@ -269,7 +268,7 @@ export function Topbar({
                     'h-8 w-28 lg:w-32 text-sm hidden sm:flex',
                     surfaceBorderClass,
                     backgroundImage
-                      ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl'
+                      ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl'
                       : 'bg-background',
                   )}
                   style={chipSurfaceStyle}
@@ -292,7 +291,7 @@ export function Topbar({
                     'h-8 w-24 lg:w-28 text-sm hidden lg:flex',
                     surfaceBorderClass,
                     backgroundImage
-                      ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl'
+                      ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl'
                       : 'bg-background',
                   )}
                   style={chipSurfaceStyle}
@@ -361,10 +360,10 @@ export function Topbar({
           <Button
             variant="ghost"
             className={cn(
-              'h-9 max-w-[11rem] justify-between rounded-full border px-2 shadow-xs transition-all duration-200',
+              'h-9 max-w-44 justify-between rounded-full border px-2 shadow-xs transition-all duration-200',
               chipBorderClass,
               backgroundImage
-                ? 'backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-xl hover:border-primary/40'
+                ? 'backdrop-blur-xl supports-backdrop-filter:backdrop-blur-xl hover:border-primary/40'
                 : 'bg-background/80 hover:bg-background',
             )}
             style={chipSurfaceStyle}
@@ -373,7 +372,7 @@ export function Topbar({
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-primary/10 text-[11px] font-bold text-primary ring-1 ring-primary/10">
                 {userInitial}
               </span>
-              <span className="max-w-[6.5rem] truncate text-sm font-medium text-foreground lg:max-w-[8.5rem]">
+              <span className="max-w-26 truncate text-sm font-medium text-foreground lg:max-w-34">
                 {userDisplayName}
               </span>
             </span>
